@@ -7,3 +7,54 @@
 ✅ ezekiel 1920 
 ✅ history 360 
 ✅ history 390 
+✅ history 430 
+⚠️ retry history 768 Page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/g
+⚠️ retry history 768 Page.wait_for_timeout: Target page, context or browser has been closed
+⚠️ retry history 768 Page.wait_for_timeout: Target page, context or browser has been closed
+❌ history 768 crashed 3x
+⚠️ retry history 1024 Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8842/history.html
+Call log:
+  - navigatin
+⚠️ retry history 1024 Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8842/history.html
+Call log:
+  - navigatin
+⚠️ retry history 1024 Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8842/history.html
+Call log:
+  - navigatin
+❌ history 1024 crashed 3x
+⚠️ retry history 1440 Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8842/history.html
+Call log:
+  - navigatin
+Traceback (most recent call last):
+  File "/workspace/Prophets-GROKstudy/tools/qa5.py", line 183, in <module>
+    time.sleep(3); b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/.local/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 4103, in launch
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.launch(
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<17 lines>...
+        )
+        ^
+    )
+    ^
+  File "/home/box/.local/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 111, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/box/.local/lib/python3.13/site-packages/playwright/_impl/_browser_type.py", line 101, in launch
+    await self._channel.send(
+        "launch", TimeoutSettings.launch_timeout, params
+    )
+  File "/home/box/.local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/box/.local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+Exception: BrowserType.launch: Connection closed while reading from the driver
