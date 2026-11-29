@@ -499,3 +499,4 @@ html[data-theme=paper]{--acc1:#5b48e0;--acc2:#c83d7e;--acc3:#c27400}
 .vr{--rfc:var(--gold)}
 html[data-theme=paper] .vr{--rfc:#9a5a00}
 .chip{background:linear-gradient(135deg,color-mix(in srgb,var(--acc1) 16%,transparent),color-mix(in srgb,var(--acc2) 10%,transparent))}
+.toc{touch-action:pan-y}

@@ -28,10 +28,11 @@ if(toc){
  function key(){return wide()?['--tocw','prophets.tocw']:['--tocm','prophets.tocwm']}
  function setW(w,save){var L=lim(),k=key();w=Math.round(Math.max(L[0],Math.min(L[1],w)));h.style.setProperty(k[0],w+'px');rs.setAttribute('aria-valuenow',w);rs.setAttribute('aria-valuemin',L[0]);rs.setAttribute('aria-valuemax',L[1]);if(save)s(k[1],w);return w}
  if(rs){
-  rs.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();try{rs.setPointerCapture(e.pointerId)}catch(x){}drag={x:e.clientX,w:toc.getBoundingClientRect().width};nx=e.clientX;h.classList.add('toc-drag')});
-  rs.addEventListener('pointermove',function(e){if(!drag)return;nx=e.clientX;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(drag)drag.cur=setW(drag.w+nx-drag.x)})});
+  /* v4：触控命中调整可能把手指判给整个目录，所以在目录上监听，并把右缘 28px 视为拖动区 */
+  toc.addEventListener('pointerdown',function(e){if(e.button>0)return;var r=toc.getBoundingClientRect(),dx=r.right-e.clientX;if(!(e.target.closest&&e.target.closest('.toc-rs'))&&!(e.pointerType!=='mouse'&&dx<28&&dx>-6&&!(e.target.closest&&e.target.closest('a,button,input,summary'))))return;e.preventDefault();try{toc.setPointerCapture(e.pointerId)}catch(x){}drag={x:e.clientX,w:r.width};nx=e.clientX;h.classList.add('toc-drag')});
+  toc.addEventListener('pointermove',function(e){if(!drag)return;nx=e.clientX;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(drag)drag.cur=setW(drag.w+nx-drag.x)})});
   function end(){if(!drag)return;setW(drag.cur||drag.w,true);drag=null;h.classList.remove('toc-drag')}
-  rs.addEventListener('pointerup',end);rs.addEventListener('pointercancel',end);rs.addEventListener('lostpointercapture',end);
+  toc.addEventListener('pointerup',end);toc.addEventListener('pointercancel',end);toc.addEventListener('lostpointercapture',end);
   rs.addEventListener('dblclick',function(){var k=key();h.style.removeProperty(k[0]);try{LS.removeItem(k[1])}catch(x){}});
   rs.addEventListener('keydown',function(e){var w=toc.getBoundingClientRect().width,L=lim(),n=null;if(e.key==='ArrowLeft')n=w-24;else if(e.key==='ArrowRight')n=w+24;else if(e.key==='Home')n=L[0];else if(e.key==='End')n=L[1];if(n!==null){e.preventDefault();setW(n,true)}});
   window.ProphetsToc={setW:setW,lim:lim};
