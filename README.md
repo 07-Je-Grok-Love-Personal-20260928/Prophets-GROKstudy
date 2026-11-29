@@ -69,7 +69,7 @@
 ## 🛠️ 构建
 
 ```bash
-cd build && python3 build.py          # 生成 docs/*.html
+cd src && python3 build.py          # 生成 docs/*.html
 python3 ../tools/verify_quotes.py     # 逐字核验
 python3 ../tools/qa3.py               # v3：7 种屏宽 × 16 页；点开全部交互，逐个折叠目录、拖宽到最小/最大、检查滚动高亮
 ```

@@ -1,0 +1,29 @@
+{
+"refs": 2423,
+"unique_refs": 1078,
+"pages": {
+"index": 25,
+"bible": 106,
+"history": 159,
+"atlas": 167,
+"isaiah": 272,
+"jeremiah": 256,
+"ezekiel": 165,
+"daniel": 160,
+"minor1": 360,
+"minor2": 236,
+"minor3": 272,
+"confessions": 75,
+"creeds": 33,
+"compare": 16,
+"memory": 121,
+"sources": 0
+},
+"needed": 1404,
+"embedded": 1404,
+"missing": [],
+"omitted_in_rcuv": [],
+"chapters_with_headings": 297,
+"books": 54,
+"kb": 222
+}

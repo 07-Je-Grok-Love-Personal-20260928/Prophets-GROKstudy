@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, json, importlib, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import lib, layout, maps
+import lib, layout, maps, vref, rcuv
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs")
 MAPS = maps.build(os.path.join(OUT, "assets", "maps"), lib.VER)
 lib.MAPS = MAPS
@@ -16,7 +16,11 @@ for slug, _ in layout.PAGES:
     try: m = importlib.import_module("c_" + slug)
     except ModuleNotFoundError: print("skip", slug); continue
     html = layout.page(slug, TITLES[slug], m.body(), DESC.get(slug, TITLES[slug] + " · 旧约先知书 欧陆改革宗深读"))
+    n0 = vref.STATS['refs']; html = vref.wrap(html); vref.STATS['pages'][slug] = vref.STATS['refs'] - n0
     open(os.path.join(OUT, slug + ".html"), "w").write(html); print("wrote", slug, len(html))
 os.makedirs(os.path.join(os.path.dirname(__file__), "data"), exist_ok=True)
 if not only:
+    rcuv.build_json(OUT, os.path.join(os.path.dirname(__file__), "data", "vstats.json"))
+    rd = os.path.join(OUT, "assets", "data", "rcuv")
+    json.dump(sorted(f[:-5] for f in os.listdir(rd) if f.endswith(".json") and not f.startswith("_")), open(os.path.join(rd, "_list.json"), "w"))
     json.dump(dict(confessions=lib.USED, bible=sorted(set(lib.VUSED))), open(os.path.join(os.path.dirname(__file__), "data", "quotes_used.json"), "w"), ensure_ascii=False, indent=1)

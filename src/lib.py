@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import json, re, os, html as H, math
-import bible
+import bible, rcuv, vref
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261114-v3"
+VER = "20261129-v4"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -35,9 +35,9 @@ def cq(doc, n, h=None, part=None, note=""):
             f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>（脚注编号省略）{note}</cite></blockquote>')
 VUSED = []
 def V(ref, note=""):
-    t = bible.verses(ref); VUSED.append(ref)
-    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本）{note}</cite></blockquote>'
-def vt(ref): VUSED.append(ref); return bible.verses(ref)
+    t = rcuv.verses(ref); VUSED.append(ref)
+    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本修订版）{note}</cite></blockquote>'
+def vt(ref): VUSED.append(ref); return rcuv.verses(ref)
 # ---------- components ----------
 def H2(id, ic, t, c="var(--blue)"): return f'<h2 id="{id}" style="--c:{c}">{ic} {t}</h2>'
 def H3(id, ic, t): return f'<h3 id="{id}">{ic} {t}</h3>'

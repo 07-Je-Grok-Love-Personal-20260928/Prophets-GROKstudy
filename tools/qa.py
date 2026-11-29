@@ -31,5 +31,5 @@ with sync_playwright() as p:
         for h, a in re.findall(r'href="([a-z]+)\.html#([^"]+)"', open(f"{D}/{f}.html", encoding="utf-8").read()):
             if h not in ids or a not in ids[h]: xm.append((f, h, a))
     print("cross-page anchor misses:", xm); bad += len(xm)
-json.dump(out, open(os.path.join(R, "build", "data", "qa_report.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(R, "src", "data", "qa_report.json"), "w"), ensure_ascii=False, indent=1)
 print("FAILS", bad); sys.exit(1 if bad else 0)

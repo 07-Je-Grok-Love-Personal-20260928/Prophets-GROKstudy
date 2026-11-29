@@ -25,7 +25,7 @@ VID = {
  "zech": [("KPMqIiwqTPM", "blBqNIyQwkFiHeGxhYv7fKu89wU00kBCF1NVYqfeMc7w", "撒迦利亚书", "08:35")],
  "mal": [("8T57vKj-Ix8", "NjFWqLrSE3je6t81vxkAAHbvV99ijoMdi02Hb01PJ02uiw", "玛拉基书", "07:52")],
 }
-VNOTE = {"isa": "提醒：视频把 40–66 章归于“以赛亚的门徒”，本站按改革宗正统立场（约12:38-41 同时引 53:1 与 6:10 都称“以赛亚”）持全书出于以赛亚。",
+VNOTE = {"isa": "提醒：视频把 40–66 章归于“以赛亚的门徒”，本站按改革宗正统立场（约12:38-41 同时引赛53:1 与赛6:10 都称“以赛亚”）持全书出于以赛亚。",
          "dan": "提醒：本站持但以理书写于主前 6 世纪、预言是真预言（太24:15 主耶稣称“先知但以理”）；视频中涉及年代的处理以本站为准。"}
 D = {}
 D["isa"] = dict(one='以赛亚书的本质：<b class="k">圣者为王</b>——不<span class="ap">信靠</span>祂的必倾倒；祂却亲自藉<span class="xr">受苦的仆人</span>担当罪孽，最后造<span class="cv">新天新地</span>。',

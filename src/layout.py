@@ -70,11 +70,18 @@ ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工�
         '<span><span class="box">框＝术语</span>：定义要会讲</span><span><span class="ul-r">红实线＝审判/警告</span></span><span><span class="ul-b">蓝双线＝应许</span></span><span><span class="d">蓝色年代</span> · <span class="pl">绿色地点</span> · <span class="pn">橙色人物</span></span><span>区块：⭐重点 ⚠️难点 ✝️基督 🔗圣约 🌱应用 🧠记忆</span></div>'
         '<div class="tools"><button class="ib" data-mode="cloze" aria-pressed="false">🙈 遮盖重点（点击逐个揭开）</button><button class="ib" data-mode="plain" aria-pressed="false">🎨 彩色 / 简洁 切换</button></div></details>')
 SPEC = '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"*.html"},"eagerness":"moderate"}]}</script>'
+BK = {"isa": "ISA", "jer": "JER", "lam": "LAM", "eze": "EZK", "dan": "DAN", "hos": "HOS", "joel": "JOL", "amos": "AMO", "oba": "OBA", "jonah": "JON",
+      "micah": "MIC", "nahum": "NAM", "hab": "HAB", "zeph": "ZEP", "hag": "HAG", "zech": "ZEC", "mal": "MAL"}
 def sections(body):
     """按 h2 切分为 <section class=sec>，供 content-visibility 按需渲染。"""
     parts = re.split(r'(?=<h[23] id=|<h4 id="[^"]+" class="?hs4)', body)
     head, rest = parts[0], parts[1:]
-    return head + ANNO + "".join(f'<section class="sec">{p}</section>' for p in rest)
+    out, cur = [], None
+    for p in rest:
+        m = re.match(r'<h2 id="([^"]+)"', p)
+        if m: cur = BK.get(m.group(1))
+        out.append(f'<section class="sec"{f" data-bk={chr(34)}{cur}{chr(34)}" if cur else ""}>{p}</section>')
+    return head + ANNO + "".join(out)
 def page(slug, title, body, desc=""):
     nav = "".join(f'<a href="{s}.html"{" class=on" if s == slug else ""}>{t}</a>' for s, t in PAGES)
     i = [s for s, _ in PAGES].index(slug)
@@ -93,4 +100,4 @@ def page(slug, title, body, desc=""):
 <main id="main">{sections(body)}{pager}</main></div>
 <footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜三大普世信经与三项联合信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（脚注编号省略）；经文为和合本。其余讲解为本站学习概述。<a href="sources.html">来源与核对 →</a></footer>
 <div class="fab"><button class="ib" id="toTop" aria-label="回到顶部">⬆</button></div>
-<script src="assets/site.js?v={VER}" defer></script></body></html>'''
+<script src="assets/site.js?v={VER}" defer></script><script src="assets/verse.js?v={VER}" defer></script></body></html>'''
