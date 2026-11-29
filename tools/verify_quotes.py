@@ -3,8 +3,8 @@
 import sys, os, re, json, glob
 from bs4 import BeautifulSoup
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(R, "build"))
-import lib, bible
+sys.path.insert(0, os.path.join(R, "src"))
+import lib, rcuv
 CR = json.load(open(lib.CCI + "/creeds.json"))
 def src_text(k):
     if k.startswith("CR-intro."):
@@ -31,10 +31,10 @@ for f in sorted(glob.glob(os.path.join(R, "docs", "*.html"))):
         rep["creed"] += 1
         if joined != CR[k]["text"]: rep["fail"].append((pg, "CREED." + k, "full text mismatch"))
     for v in s.select("blockquote.vs"):
-        ref = re.sub(r"（和合本）.*$", "", v.cite.get_text().replace("📖", "").strip()).strip()
+        ref = re.sub(r"（和合本修订版）.*$", "", v.cite.get_text().replace("📖", "").strip()).strip()
         rep["verse"] += 1
-        if v.div.get_text() != bible.verses(ref): rep["fail"].append((pg, ref, "verse mismatch"))
-json.dump(rep, open(os.path.join(R, "build", "data", "verify_report.json"), "w"), ensure_ascii=False, indent=1)
+        if v.div.get_text() != rcuv.verses(ref): rep["fail"].append((pg, ref, "verse mismatch"))
+json.dump(rep, open(os.path.join(R, "src", "data", "verify_report.json"), "w"), ensure_ascii=False, indent=1)
 print({k: v for k, v in rep.items() if k != "fail"}, "FAIL:", len(rep["fail"]))
 for x in rep["fail"]: print("  ", x)
 sys.exit(1 if rep["fail"] else 0)

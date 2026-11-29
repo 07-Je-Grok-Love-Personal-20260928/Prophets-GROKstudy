@@ -3,7 +3,7 @@
 import json, re, sys, os, urllib.request, html
 from bs4 import BeautifulSoup
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-U = json.load(open(os.path.join(R, "build", "data", "quotes_used.json")))["confessions"]
+U = json.load(open(os.path.join(R, "src", "data", "quotes_used.json")))["confessions"]
 def page(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     t = BeautifulSoup(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"), "html.parser")
@@ -19,7 +19,7 @@ for u in U:
     if t is None: continue
     parts = u.get("parts")
     if not parts:
-        import sys as _s; _s.path.insert(0, os.path.join(R, "build")); import lib
+        import sys as _s; _s.path.insert(0, os.path.join(R, "src")); import lib
         parts = [lib.src(u["doc"], u["n"], u.get("h"))[3]]
     if u["doc"] == "CR" and u["key"].startswith("CR.") and False: pass
     for p in parts:

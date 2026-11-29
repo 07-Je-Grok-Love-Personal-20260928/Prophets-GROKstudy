@@ -129,5 +129,5 @@ for f in ids:
         if not os.path.exists(os.path.join(D, src)): xm.append((f, "asset", src))
 print("internal link/asset misses:", xm); fails += len(xm)
 print("interactions:", json.dumps(inter_tot, ensure_ascii=False))
-json.dump(dict(results=out, interactions=inter_tot, misses=xm), open(os.path.join(R, "build", "data", "qa3_report.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(dict(results=out, interactions=inter_tot, misses=xm), open(os.path.join(R, "src", "data", "qa3_report.json"), "w"), ensure_ascii=False, indent=1)
 print("FAILS", fails); sys.exit(1 if fails else 0)

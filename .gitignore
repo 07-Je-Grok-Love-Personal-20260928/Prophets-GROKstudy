@@ -1,6 +1,6 @@
 _shots/
-build/cache/
-build/__pycache__/
+src/cache/
+src/__pycache__/
 __pycache__/
 *.pyc
 .netlify/
