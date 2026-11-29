@@ -44,7 +44,7 @@ PARTS = {
  "index": [("start", "go", "🚀", "入门"), ("books", "map17", "📚", "十七卷与四百年"), ("why", "whyp", "💎", "为什么读")],
  "bible": [("canon", "b-a", "📚", "正典与主线"), ("covenant", "b-b", "🔗", "神学骨架：约与职分"), ("reading", "b-c", "🔍", "读法与金线")],
  "history": [("chrono", "h-time", "⏳", "时间：年代 · 帝国 · 列王"), ("map", "h-space", "🌍", "空间与文化：地图 · 古近东"), ("treaty", "h-cov", "📜", "约与世界：条约 · 被掳 · 考古")],
- "atlas": [("atl-how", "a-use", "🧭", "用法"), ("atl-land", "a-maps", "🗺️", "十一幅地图（五组）"), ("atl-anim", "a-media", "🎬", "动画 · 视频 · 来源")],
+ "atlas": [("atl-how", "a-use", "🧭", "用法"), ("atl-land", "a-maps", "🗺️", "十三幅地图（五组）"), ("atl-anim", "a-media", "🎬", "动画 · 视频 · 来源")],
  "themes": [("th-ane", "t-read", "📖", "读法：古近东 · 文体 · 诉讼"), ("th-dotl", "t-trace", "🧵", "主题追踪：耶和华的日子 · 余民"), ("th-nt", "t-christ", "✝️", "基督：新约引用 · 传讲路径")],
  "confessions": [("conf-what", "c-know", "🧾", "认识三项联合信条"), ("conf-themes", "c-th", "🔍", "逐主题对照"), ("conf-idx", "c-more", "🔎", "索引 · 比较 · 关系")],
  "compare": [("cmp-id", "k-who", "🪪", "是什么：身份与对比"), ("cmp-heresy", "k-why", "🛡️", "为什么：异端 · 历史 · 和子"), ("cmp-why", "k-so", "🧠", "所以：三个的必要 · 连接 · 自测")],

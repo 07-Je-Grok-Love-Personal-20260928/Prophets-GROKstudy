@@ -40,16 +40,16 @@ def body():
     o.append(f'''<section class="hero reveal"><div class="kick">THE PROPHETS · CONTINENTAL REFORMED · GROKstudy {lib.VER}</div>
 <h1>🔥 先知书深读<br><small style="font-size:.5em;opacity:.85">以赛亚书 → 玛拉基书 · 大先知书5卷 + 十二小先知书 · 欧陆改革宗正统视角</small></h1>
 <p class="lead">十七卷书、约四百年（主前约800–430年）、三个帝国（<span class="pl">亚述</span> → <span class="pl">巴比伦</span> → <span class="pl">波斯</span>）、一个信息：<b class="k">守约的神</b>差遣祂的仆人众先知，控诉背约的百姓，宣告审判，又应许一个<b class="k">新约</b>、一位<b class="k">受苦的仆人</b>、一位<b class="k">大卫的苗裔</b>、一位驾云而来的<b class="k">人子</b>——<b class="xr">耶稣基督</b>。“众先知都为他作见证”（徒10:43）。</p>
-<div class="chips"><span class="chip">📖 先整体后细节</span><span class="chip">🔗 圣约神学 · 圣经神学</span><span class="chip">🗺️ 9 幅三视图地图（讲解图 · 地形图 · 实时多源）</span><span class="chip">🎬 21 段中文视频导览</span><span class="chip">🖍️ 笔记标记 · 遮盖背诵</span><span class="chip">📜 三项联合信条逐字引用</span><span class="chip">✨ 三大信经背诵版与深度对比</span><span class="chip">🧠 口诀 · 卡片 · 测验</span></div></section>''')
+<div class="chips"><span class="chip">📖 先整体后细节</span><span class="chip">🔗 圣约神学 · 圣经神学</span><span class="chip">🗺️ 13 幅三视图地图（讲解图 · 地形图 · 实时多源）</span><span class="chip">🎬 21 段中文视频导览</span><span class="chip">📖 3,000+ 处经文点按即读（和合本修订版）</span><span class="chip">🧵 主题追踪新页</span><span class="chip">🖍️ 笔记标记 · 遮盖背诵</span><span class="chip">📜 三项联合信条逐字引用</span><span class="chip">✨ 三大信经背诵版与深度对比</span><span class="chip">🧠 口诀 · 卡片 · 测验</span></div></section>''')
     o.append(H2("start", "🧭", "怎样使用本站", "var(--gold)"))
     o.append(flow([("① 整本圣经", "先知书在正典与救赎历史中的位置", "var(--gold)"), ("② 史地文化", "亚述、巴比伦、波斯；列王与先知", "var(--green)"), ("③ 逐卷深读", "17卷：为什么写、写了什么、如何应用", "var(--red)")]))
     o.append(flow([("④ 信条对照", "三项联合信条 × 先知书十大主题", "var(--teal)"), ("⑤ 三大信经", "背诵版、深度对比、为什么需要三个", "var(--purple)"), ("⑥ 速记自测", "口诀、翻卡、测验、读经计划", "var(--blue)")]))
-    o.append(H2("v3new", "🆕", "v3 新增（2026-11-14）", "var(--pink)"))
-    o.append(grid([card("📑 三级目录", '<p>全站统一 <b class="k">1 / 1.1 / 1.1.1</b> 编号；每级可折叠，可一键展开到一级/二级/三级；<b class="k">拖动目录右边缘可左右拉宽</b>（鼠标、触屏都可），宽度自动记住；手机抽屉同样可拉宽；另有“全站 16 页”分组导航。</p>', "", "var(--blue)"),
-                   card("⚡ 更顺滑", '<p>移除最后的毛玻璃顶栏、漂浮动画层与滚动渐显；进度条改为 CSS 滚动驱动（零 JS）；滚动高亮只用 IntersectionObserver；非首屏交互延后到空闲时初始化。</p>', "", "var(--teal)"),
-                   card("🗺️ 11 幅地图", '<p>新增 <b class="k">列国神谕图</b>（古实到以拦，赛13–23 / 耶46–51 / 结25–32 / 摩1–2）与 <b class="k">下埃及图</b>（耶40–46）。每幅仍是讲解图＋地形图＋12 源实时地图。<a href="atlas.html">打开地图集 →</a></p>', "", "var(--gold)"),
-                   card("🧠 背诵升级", '<p>每卷新增 <b class="k">一页背诵卡</b>；速记页新增 <span class="box">十二个关键术语</span>；标记新增 <span class="box">框＝术语</span>、<span class="ul-r">红实线＝审判/警告</span>、<span class="ul-b">蓝双线＝应许</span>。</p>', "", "var(--pink)")], 240))
-    o.append(KEY('<p><b>v2 回顾</b>：地图三视图、本质一句话＋三根柱子、历史深挖、古近东文化、笔记标记系统、BibleProject 中文视频——全部保留。</p>'))
+    o.append(H2("v4new", "🆕", "v4 新增（2026-11-29）", "var(--pink)"))
+    o.append(grid([card("📖 点经文看经文", '<p>全站约 3,000 处经文出处（如 赛53:5、耶31:31-34、摩1–2）都可<b class="k">点按弹出《和合本修订版》</b>：桌面为锚定浮层，手机为底部抽屉；再点一次、点外面或按 Esc 收起；可一键复制；经文按卷打包在本站，<b class="k">离线也能用</b>。</p>', "", "var(--gold)"),
+                   card("🧵 主题追踪页", '<p>新页：古近东先知对照、<b class="k">十一种文体</b>读法、<b class="k">约的诉讼</b>结构图、<b class="k">耶和华的日子</b>与<b class="k">余民</b>两条主题线、新约引用先知书热图、从先知书传讲基督的七条路径。<a href="themes.html">打开 →</a></p>', "", "var(--purple)"),
+                   card("🪪 每卷三个新模块", '<p><b class="k">先知档案</b>（名字、家乡、年代条、帝国、同期君王、基督称号）、<b class="k">文体比例条与读法</b>、<b class="k">怎样从本卷传讲基督</b>（应许/预表/主题/圣约四路径、三点讲章、避免误读、新约怎样引用本卷）。</p>', "", "var(--teal)"),
+                   card("🗺️ 13 幅地图 · 来源归位", '<p>新增 <b class="k">推罗贸易网</b>（结27）与 <b class="k">帝国交替 612–605</b>（尼尼微 → 米吉多 → 迦基米施）。所有转录、核对与版权说明统一收在每页最底部的 <b class="k">🔖 来源与说明</b>。<a href="atlas.html">地图集 →</a></p>', "", "var(--blue)")], 250))
+    o.append(KEY('<p><b>v3 / v2 回顾</b>：三级可拖宽目录、零脚本滚动、一页背诵卡与术语标记；地图三视图、本质一句话＋三根柱子、历史深挖、古近东文化、BibleProject 中文视频——全部保留。</p>'))
     o.append(H3("v2vid", "🎬", "先看两段总览视频（BibleProject 中文）"))
     o.append(lib.vids("prophets") + lib.vids("ot", False))
     o.append(H2("books", "📚", "十七卷先知书一览（按正典顺序）", "var(--red)"))

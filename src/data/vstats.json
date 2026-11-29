@@ -1,18 +1,18 @@
 {
-"refs": 3011,
-"unique_refs": 1238,
+"refs": 3062,
+"unique_refs": 1252,
 "pages": {
-"index": 25,
+"index": 24,
 "bible": 106,
 "history": 159,
-"atlas": 167,
+"atlas": 193,
 "themes": 287,
 "isaiah": 363,
 "jeremiah": 282,
-"ezekiel": 184,
+"ezekiel": 200,
 "daniel": 176,
 "minor1": 426,
-"minor2": 270,
+"minor2": 280,
 "minor3": 321,
 "confessions": 75,
 "creeds": 33,
@@ -20,11 +20,11 @@
 "memory": 121,
 "sources": 0
 },
-"needed": 1684,
-"embedded": 1684,
+"needed": 1707,
+"embedded": 1707,
 "missing": [],
 "omitted_in_rcuv": [],
 "chapters_with_headings": 324,
 "books": 54,
-"kb": 261
+"kb": 263
 }
