@@ -32,9 +32,10 @@ def creed(k):
     return (f'<div class="tools reveal"><button class="ib" data-recite="cr-{k}">🙈 背诵模式（遮盖）</button><button class="ib" data-big="cr-{k}" data-d="+">A＋</button><button class="ib" data-big="cr-{k}" data-d="-">A－</button>'
             f'<a class="ib" href="{CR[k]["url"]}" target="_blank" rel="noopener">🔗 CCI 原文</a></div><div class="creed" id="cr-{k}" data-creed="{k}">{"".join(o)}</div>')
 def body():
+    lib.addnote('creeds')
     o = []
     o.append('''<section class="hero reveal"><div class="kick">THE THREE ECUMENICAL CREEDS · RECITATION EDITION</div><h1>✨ 三大普世信经 · 阅读背诵版</h1>
-<p class="lead">《使徒信经》《尼西亚信经》《亚他那修信经》全文<b class="k">逐字</b>取自 ccifellowship.org《赞美诗集》信经部分，并由程序验证与原文完全一致。点击 <b>🙈 背诵模式</b> 遮盖全文，再逐行点击揭开自测；<b>A＋/A－</b> 调整字号。</p>
+<p class="lead">《使徒信经》《尼西亚信经》《亚他那修信经》全文（逐字，可背诵）。点击 <b>🙈 背诵模式</b> 遮盖全文，再逐行点击揭开自测；<b>A＋/A－</b> 调整字号。</p>
 <div class="chips"><span class="chip">🅰️ 使徒信经 · 12 条</span><span class="chip">🅱️ 尼西亚信经 · 325/381</span><span class="chip">🅲 亚他那修信经 · 42 点</span></div></section>''')
     o.append(H2("cr-how", "🧠", "背诵方法", "var(--gold)"))
     o.append(story([("📖", "1 读", "先整段朗读 3 遍，注意分段标题（父—子—灵）"), ("🙈", "2 遮", "打开背诵模式，按行回忆，想不起来再点开"), ("🔗", "3 链", "用“三位一体骨架”串起：父造—子救—灵圣—教会—盼望"), ("⛪", "4 用", "在主日崇拜中与会众一同宣认；把条文与先知书经文挂钩")]))

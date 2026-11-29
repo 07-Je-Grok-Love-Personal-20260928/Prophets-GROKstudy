@@ -70,6 +70,7 @@ ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工�
         '<span><span class="box">框＝术语</span>：定义要会讲</span><span><span class="ul-r">红实线＝审判/警告</span></span><span><span class="ul-b">蓝双线＝应许</span></span><span><span class="d">蓝色年代</span> · <span class="pl">绿色地点</span> · <span class="pn">橙色人物</span></span><span>区块：⭐重点 ⚠️难点 ✝️基督 🔗圣约 🌱应用 🧠记忆</span></div>'
         '<div class="tools"><button class="ib" data-mode="cloze" aria-pressed="false">🙈 遮盖重点（点击逐个揭开）</button><button class="ib" data-mode="plain" aria-pressed="false">🎨 彩色 / 简洁 切换</button></div></details>')
 SPEC = '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"*.html"},"eagerness":"moderate"}]}</script>'
+NOTES = ""
 BK = {"isa": "ISA", "jer": "JER", "lam": "LAM", "eze": "EZK", "dan": "DAN", "hos": "HOS", "joel": "JOL", "amos": "AMO", "oba": "OBA", "jonah": "JON",
       "micah": "MIC", "nahum": "NAM", "hab": "HAB", "zeph": "ZEP", "hag": "HAG", "zech": "ZEC", "mal": "MAL"}
 def sections(body):
@@ -97,7 +98,7 @@ def page(slug, title, body, desc=""):
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav><button class="ib" id="thBtn" aria-label="切换深色/羊皮纸主题">🌓</button></header>
 <div class="wrap"><aside class="toc" id="toc" aria-label="目录"><div class="toc-hd"><div class="toc-tabs" role="tablist"><button role="tab" data-tt="page" aria-selected="true">📑 本页目录</button><button role="tab" data-tt="site" aria-selected="false">🗂️ 全站 16 页</button></div></div><div class="toc-bd"><div class="toc-pane on" data-tt="page"><h5>{H.escape(title)}</h5><input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="toc-tools"><span class="lvb" role="group" aria-label="展开到第几级"><button class="ib" data-lv="1">一级</button><button class="ib" data-lv="2">二级</button><button class="ib" data-lv="3">三级</button></span><button class="ib" id="tocAll" title="全部展开 / 全部收起">⇅ 全部</button><button class="ib" id="tocWrap" aria-pressed="false" title="长标题：换行 / 单行（可拖宽目录）">↔ 单行</button></div><nav class="tree" aria-label="本页三级目录"><ol>{tc}</ol></nav></div><div class="toc-pane" data-tt="site"><nav class="site" aria-label="全站页面">{sitenav(slug)}</nav></div></div><div class="toc-rs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击恢复）" tabindex="0"><i></i></div></aside><div class="scrim"></div>
-<main id="main">{sections(body)}{pager}</main></div>
-<footer>📜 {TITLE} · 版本 {VER} · GROKstudy｜三大普世信经与三项联合信条引文逐字取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（脚注编号省略）；经文为和合本。其余讲解为本站学习概述。<a href="sources.html">来源与核对 →</a></footer>
+<main id="main">{sections(body)}{pager}{NOTES}</main></div>
+<footer>📜 {TITLE} · 版本 {VER} · GROKstudy · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy" target="_blank" rel="noopener">GitHub</a></footer>
 <div class="fab"><button class="ib" id="toTop" aria-label="回到顶部">⬆</button></div>
 <script src="assets/site.js?v={VER}" defer></script><script src="assets/verse.js?v={VER}" defer></script></body></html>'''

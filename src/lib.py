@@ -32,8 +32,27 @@ def cq(doc, n, h=None, part=None, note=""):
     USED.append(dict(key=key, doc=doc, n=n, h=h, label=lab, url=url, parts=(part if isinstance(part, list) else [part]) if part else None, q=q))
     qq = f'<div class="cq-q">{H.escape(q)}</div>' if q else ""
     return (f'<blockquote class="cq reveal" data-k="{key}"><div class="cq-h">📜 {H.escape(lab)} <span class="badge">CCI 逐字</span></div>{qq}'
-            f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>（脚注编号省略）{note}</cite></blockquote>')
+            f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>{note}</cite></blockquote>')
 VUSED = []
+NOTES = []
+def addnote(k):
+    if k not in NOTES: NOTES.append(k)
+NOTE_TXT = {
+ "base": '<li><b>📜 信条与信经引文</b>：三大普世信经与三项联合信条的引文一字不差取自 <a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（《赞美诗集》信条与信经部分），引文中的脚注编号省略；发布前后由 <code>tools/verify_quotes.py</code> 解析成品页面逐条与原文比对（0 处不符）。</li>'
+         '<li><b>📖 经文</b>：可点击的经文出处与钥节卡均为《和合本修订版》（RCUV 2010），经文数据取自信望爱站 FHL 圣经 API，按卷打包存于本站，断网也能弹出；正文行文中零星的短句引用可能沿用和合本（1919）措辞，以点开的修订版经文为准。</li>'
+         '<li><b>✍️ 讲解</b>：其余内容为本站学习概述，立场为欧陆改革宗（三项联合信条＋三大普世信经），并列举其他观点；不能取代教会的讲道、教导与牧养。</li>',
+ "maps": '<li><b>🗺️ 地图</b>：🎨 讲解图与 🏔️ 地形图为本站绘制的本地 SVG（Natural Earth 公有领域底图，构建时预投影），断网可用；🌐 实时地图由自托管的 Leaflet 1.9.4（BSD-2）加载 12 个在线底图源（CARTO、OpenStreetMap、Esri、OpenTopoMap、OSM France HOT、高德等，各自版权见地图右下角），加载失败自动换源。区域为示意范围，路线为示意方向，地点为通行认定（如摩利沙、迦特希弗为约略位置）。</li>',
+ "video": '<li><b>🎬 视频</b>：来自 <a href="https://bibleproject.com/zh-hans/" target="_blank" rel="noopener">BibleProject 简体中文</a>（youtube-nocookie 与 Mux MP4 直链；非改革宗机构，仅作结构导览，神学判断以本站与信条为准）。点击才加载；YouTube 不可用时请用“备用直链 MP4”。</li>',
+ "confidx": '<li><b>🔎 信条脚注索引</b>：由程序从 ccifellowship.org 版本信条的脚注中自动检索引用本卷经文的条目，只列出带书卷缩写的经文。</li>',
+ "stories": '<li><b>📚 《圣经故事》篇章</b>：链接取自 ccifellowship.org 的《圣经故事》（改革宗立场的家庭读本）。</li>',
+ "compare": '<li><b>⚖️ 对比表引文</b>：表中带“使/尼/亚”标记的引号内文字，均由程序断言为 CCI 信经原文的逐字片段。</li>',
+ "creeds": '<li><b>✨ 信经全文</b>：三大信经全文逐字取自 ccifellowship.org《赞美诗集》信经部分；背诵版逐行拼接后与原文逐字相等（程序验证）。</li>',
+ "confs": '<li><b>📚 信条对照</b>：本页所有信条引文均取自 ccifellowship.org，并经程序逐条比对。</li>',
+}
+def notes_html(extra=""):
+    ks = ["base"] + [k for k in NOTES if k in NOTE_TXT]
+    return ('<details class="srcnote" id="src-notes"><summary>🔖 来源与说明 <small>（转录 · 核对 · 版权）</small></summary><div class="srcnote-b"><ul>'
+            + "".join(NOTE_TXT[k] for k in ks) + '</ul>' + extra + '<p class="sm"><a href="sources.html">完整来源、核对方法与版本记录 →</a></p></div></details>')
 def V(ref, note=""):
     t = rcuv.verses(ref); VUSED.append(ref)
     return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本修订版）{note}</cite></blockquote>'
@@ -209,7 +228,8 @@ def vids(key, note=True):
         out.append(f'<div class="vid reveal" data-yt="{yt}" data-mp4="{MUX.format(mx)}" data-t="{H.escape(t)}" style="--c:{PALC[(i*3+len(key)) % 8]}"><div class="vbox"><div><span class="em">🎬</span><span class="vt">{H.escape(t)}</span></div><span class="pb">BibleProject 普通话{(" · " + dur) if dur else ""}</span></div>'
                    f'<div class="vact"><button data-a="yt">▶ 播放（YouTube）</button><button data-a="mp4">📼 备用直链 MP4</button><a href="https://www.youtube.com/watch?v={yt}" target="_blank" rel="noopener">↗ 新窗口</a></div></div>')
     n = f'<p class="sm vnote">⚠️ {VNOTE[key]}</p>' if note and key in VNOTE else ""
-    return f'<div class="vids">{"".join(out)}</div>{n}<p class="sm">视频来自 <a href="https://bibleproject.com/zh-hans/" target="_blank" rel="noopener">BibleProject 简体中文</a>（非改革宗机构，作结构导览用；神学判断以本站与信条为准）。点击才加载；YouTube 不可用时请用“备用直链 MP4”。</p>'
+    addnote('video')
+    return f'<div class="vids">{"".join(out)}</div>{n}'
 def _story_idx():
     import re as _re
     d = {}
@@ -223,7 +243,8 @@ def reading(nums, title="CCI《圣经故事》第二册 · 延伸阅读"):
     global _SI
     if _SI is None: _SI = _story_idx()
     li = "".join(f'<li><a href="{_SI[n][1]}" target="_blank" rel="noopener">{_SI[n][0]}</a></li>' for n in nums if n in _SI)
-    return co("bg", "📚 " + title, f'<p>以下篇章取自 ccifellowship.org 的《圣经故事》（改革宗立场的家庭读本），适合家庭敬拜时配合本页使用：</p><ul class="rd">{li}</ul>')
+    addnote('stories')
+    return co("bg", "📚 " + title, f'<p>适合家庭敬拜时配合本页使用的篇章：</p><ul class="rd">{li}</ul>')
 BOOKN = {"赛": "以赛亚书", "耶": "耶利米书", "哀": "耶利米哀歌", "结": "以西结书", "但": "但以理书", "何": "何西阿书", "珥": "约珥书", "摩": "阿摩司书", "俄": "俄巴底亚书", "拿": "约拿书",
          "弥": "弥迦书", "鸿": "那鸿书", "哈": "哈巴谷书", "番": "西番雅书", "该": "哈该书", "亚": "撒迦利亚书", "玛": "玛拉基书"}
 def proofidx():
@@ -249,4 +270,5 @@ def prooftexts(abbrs, title="信条脚注里的本卷经文（索引）"):
         if ab in abbrs: rows.setdefault((lab, url), []).append(ref)
     if not rows: return ""
     tr = [[f'<a href="{u}" target="_blank" rel="noopener">{l}</a>', ("vr", "、".join(dict.fromkeys(r)))] for (l, u), r in rows.items()]
-    return (f'<h4 style="margin-top:18px">🔎 {title}</h4><p class="sm">下列条目在 ccifellowship.org 版本的脚注中引用了本卷经文（自动从抓取数据检索；只列出带有书卷缩写的经文）。点击可读该条全文。</p>' + table(["信条条目", "引用经文"], tr))
+    addnote('confidx')
+    return (f'<h4 style="margin-top:18px">🔎 {title}</h4><p class="sm">下列信条条目的脚注引用了本卷经文，点击可读该条全文。</p>' + table(["信条条目", "引用经文"], tr))

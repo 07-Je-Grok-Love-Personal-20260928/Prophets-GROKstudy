@@ -310,4 +310,4 @@ def html(k, built, ver):
         steps = '<ol class="msteps">' + "".join(f'<li style="--c:{PAL[c]}"><b>{H.escape(y)}</b>{H.escape(tt)}</li>' for y, tt, c in sp["steps"]) + '</ol>'
     return (f'<figure class="gmap mx" id="map-{k}" data-map="{js}"><div class="gm-bar"><span class="mx-t">🗺️ {t}</span>{tabs}<span class="gm-z"><button data-z="-1" aria-label="缩小">－</button><button data-z="0" aria-label="复位">⟲</button><button data-z="1" aria-label="放大">＋</button></span></div>'
             f'<div class="mx-panes">{cpane}{tpane}{lpane}</div>'
-            f'<figcaption>🎨 讲解图／🏔️ 地形图为本站本地 SVG（Natural Earth 公有领域底图），断网也能显示；🌐 实时地图可在 12 个全球底图源间切换，加载失败会自动换源。{H.escape(sp.get("rcap",""))}。点编号或列表可定位地点。</figcaption>{steps}<ol class="gm-leg">{li}</ol></figure>')
+            f'<figcaption>{H.escape(sp.get("rcap",""))}。点编号或列表可定位地点。</figcaption>{steps}<ol class="gm-leg">{li}</ol></figure>')

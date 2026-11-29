@@ -260,7 +260,7 @@ def real_html(spec, svgW, svgH, hs, ver, hsm=None):
             f'<button type="button" class="rm-go" aria-label="开启地图缩放与拖动">🔍 点按开启缩放 / 拖动</button>'
             f'<div class="rm-ctl"><button type="button" data-z="1" aria-label="放大">＋</button><button type="button" data-z="-1" aria-label="缩小">－</button><button type="button" data-z="0" aria-label="复位">⟲</button><button type="button" data-z="x" aria-label="结束缩放，恢复页面滚动">✕</button></div>'
             f'<div class="rm-tip" role="status" aria-live="polite"></div></div>'
-            f'<figcaption>{t}（真实地图：Natural Earth 公有领域底图，本地静态文件，无第三方瓦片；编号见下表；{spec.get("rcap", "路线为示意方向，不代表精确行程")}）</figcaption>{legend(spec)}</figure>')
+            f'<figcaption>{t}（编号见下表；{spec.get("rcap", "路线为示意方向，不代表精确行程")}）</figcaption>{legend(spec)}</figure>')
 def pair(mid, concept_html, real, title):
     return (f'<div class="mapx" id="mx-{mid}" data-l="c"><div class="mx-tabs" role="tablist" aria-label="{_h.escape(title)}：地图图层">'
             f'<button type="button" role="tab" aria-selected="true" data-l="c">🎨 概念图</button><button type="button" role="tab" aria-selected="false" data-l="r">🗺️ 真实地图 · 可缩放</button></div>'

@@ -50,7 +50,7 @@ def body():
         ["末世", cx("apostles", "我相信身体复活"), cx("nicene", "以及完全被更新的世界的到来"), cx("athanasian", "行善者必得永生，作恶者必入永火")],
         ["警告语", "无", "无", ("r", cx("athanasian", "人若不信此信仰中的任何一条，都必永远沉沦"))]]
     o.append(table(["维度", "🅰️ 使徒信经", "🅱️ 尼西亚信经", "🅲 亚他那修信经"], R, "cmp"))
-    o.append('<p class="mut" style="font-size:.88em">表中带“使/尼/亚”标记的引号内文字，均由程序断言为 CCI 信经原文的逐字片段。</p>')
+    lib.addnote('compare')
     o.append(H2("cmp-venn", "⭕", "共同点：同一副骨架", "var(--teal)"))
     o.append(venn())
     o.append(grid([card("① 三位一体结构", "<p>都按父—子—灵排列（海德堡第24问）。</p>", "🔺", "var(--gold)"),

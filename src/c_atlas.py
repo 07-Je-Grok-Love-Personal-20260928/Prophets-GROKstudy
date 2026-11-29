@@ -10,10 +10,12 @@ GROUPS = [("atl-land", "🏞️", "一、应许之地：先知的家乡、列国
            '<p>被掳者不是横越沙漠，而是沿幼发拉底河北上再南下——约 1,400 公里、四个月的路程（拉7:9）。</p>'),
           ("atl-persia", "👑", "四、波斯与归回：哈该、撒迦利亚、玛拉基", "var(--green)", ["persia"], '<p>古列的诏书应验了以赛亚 150 年前的预言（赛44:28）；归回者只是小小的“河西省”中的一个小省。</p>'),
           ("atl-daniel", "🐐", "五、但以理的四国：从巴比伦到罗马", "var(--teal)", ["daniel"], '<p>金、银、铜、铁——列国一个接一个，而“非人手凿出来的石头”（但2:34）要充满天下。</p>')]
+NOTES_EXTRA = table(["来源", "用途", "说明"], [["Natural Earth（公有领域）", "讲解图、地形图底图", "构建时预投影为本地 SVG，无需网络"], ["Leaflet 1.9.4（BSD-2）", "实时地图引擎", "自托管于 assets/vendor/leaflet，无 CDN 依赖"],
+        ["CARTO · OpenStreetMap · Esri · OpenTopoMap · OSM France HOT · 高德", "在线瓦片底图（12 个）", "各自版权见地图右下角；加载失败自动换源"], ["BibleProject 简体中文", "视频导览", "YouTube（youtube-nocookie）与 Mux MP4 直链；非改革宗机构，仅作结构导览"]])
 def body():
     o = []
     o.append('''<section class="hero reveal"><div class="kick">ATLAS · MAPS · SCENES · MEDIA · v3</div><h1>🗺️ 先知书地图集 · 情景图 · 视频</h1>
-<p class="lead">11 幅地图 × 3 种视图：<b class="k">🎨 讲解图</b>（动态路线、图标、情景）＋<b class="k">🏔️ 地形图</b>（Natural Earth 真实地貌）——都存在本站，<b class="k">断网也能显示</b>；再配 <b class="k">🌐 实时地图</b>，可在 12 个全球底图源之间切换（CARTO、Esri 地形/卫星/国家地理/自然地貌、OpenStreetMap、OpenTopoMap、OSM HOT、高德矢量/卫星……），任何一个源加载失败会<b class="k">自动换下一个</b>；全部失败时自动回到讲解图。</p>
+<p class="lead">11 幅地图 × 3 种视图：<b class="k">🎨 讲解图</b>（动态路线、图标、情景）＋<b class="k">🏔️ 地形图</b>（真实地貌）——都存在本站，<b class="k">断网也能显示</b>；再配 <b class="k">🌐 实时地图</b>，可在 12 个全球底图源之间切换（地形、卫星、等高线、高德……），任何一个源加载失败会<b class="k">自动换下一个</b>；全部失败时自动回到讲解图。</p>
 <div class="chips"><span class="chip">🏞️ 应许之地</span><span class="chip">🦁 亚述</span><span class="chip">🏰 巴比伦</span><span class="chip">👑 波斯</span><span class="chip">🐐 但以理四国</span><span class="chip">🎞️ 动态图</span><span class="chip">🎬 视频全集</span></div></section>''')
     o.append(H2("atl-how", "🧭", "怎样用地图", "var(--blue)"))
     o.append(flow([("① 讲解图", "先看故事：谁、从哪里、到哪里", "var(--gold)"), ("② 地形图", "再看真实地貌：山、河、海、沙漠", "var(--orange)"), ("③ 实时地图", "缩放到遗址：卫星、等高线", "var(--teal)"), ("④ 列表", "点编号 → 地图定位并弹出说明", "var(--purple)")]))
@@ -28,7 +30,4 @@ def body():
     for t, keys in (("总览", ["prophets", "ot"]), ("大先知书", ["isa", "jer", "lam", "eze", "dan"]), ("十二小先知书", ["hos", "joel", "amos", "oba", "jonah", "micah", "nahum", "hab", "zeph", "hag", "zech", "mal"])):
         o.append(f'<h3 id="atl-vid-{keys[0]}">🎬 {t}</h3>')
         for k in keys: o.append(lib.vids(k))
-    o.append(H2("atl-src", "🔖", "八、地图与视频来源", "var(--teal)"))
-    o.append(table(["来源", "用途", "说明"], [["Natural Earth（公有领域）", "讲解图、地形图底图", "构建时预投影为本地 SVG，无需网络"], ["Leaflet 1.9.4（BSD-2）", "实时地图引擎", "自托管于 assets/vendor/leaflet，无 CDN 依赖"],
-        ["CARTO · OpenStreetMap · Esri · OpenTopoMap · OSM France HOT · 高德", "在线瓦片底图（12 个）", "各自版权见地图右下角；加载失败自动换源"], ["BibleProject 简体中文", "视频导览", "YouTube（youtube-nocookie）与 Mux MP4 直链；非改革宗机构，仅作结构导览"]]))
     return "".join(o)

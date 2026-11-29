@@ -442,3 +442,13 @@ html[data-theme=paper] .vpa{background:#fdfaf3}
 .vpop.sheet header::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
 @media (prefers-reduced-motion:reduce){.vpop{transition:none}}
 
+/* v4 · 页末「来源与说明」 */
+.srcnote{margin:34px 0 8px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--teal) 7%,var(--bg2)),var(--bg2));overflow:hidden}
+.srcnote>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:var(--hd);display:flex;align-items:center;gap:8px}
+.srcnote>summary::-webkit-details-marker{display:none}
+.srcnote>summary::after{content:"▸";margin-left:auto;color:var(--mut);transition:transform .2s}
+.srcnote[open]>summary::after{transform:rotate(90deg)}
+.srcnote>summary small{font-weight:400;color:var(--mut)}
+.srcnote-b{padding:0 16px 12px;font-size:.9em;color:var(--ink2);line-height:1.75}
+.srcnote-b ul{margin:0 0 8px;padding-left:1.1em}.srcnote-b li{margin:4px 0}.srcnote-b code{font-size:.9em}
+.srcnote-b .tw,.srcnote-b table{font-size:.92em}
