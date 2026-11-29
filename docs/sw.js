@@ -1,4 +1,4 @@
-/* 先知书 v4 · 离线缓存（安装时预取全部和合本修订版经文 JSON，经文弹出可离线）：页面 network-first（断网回退缓存），资源 stale-while-revalidate（资源带 ?v= 版本号）。外部瓦片/视频不缓存。 */
+/* 先知书 v5 · 离线缓存（安装时预取全部和合本修订版经文 JSON，经文弹出可离线）：页面 network-first（断网回退缓存），资源 stale-while-revalidate（资源带 ?v= 版本号）。外部瓦片/视频不缓存。 */
 var C='prophets-'+(new URL(self.location).searchParams.get('v')||'v2');
 self.addEventListener('install',function(e){self.skipWaiting();var v=C.slice(9);e.waitUntil(caches.open(C).then(function(c){return fetch('assets/data/rcuv/_list.json?v='+v).then(function(r){return r.json()}).then(function(l){return c.addAll(l.map(function(b){return 'assets/data/rcuv/'+b+'.json?v='+v}).concat(['assets/verse.js?v='+v]))})}).catch(function(){}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('prophets-')===0&&k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});

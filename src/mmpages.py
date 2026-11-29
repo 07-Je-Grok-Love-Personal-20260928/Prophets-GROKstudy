@@ -25,7 +25,7 @@ def history():
           ("516", "🏛️", "圣殿完工", "大流士六年圣殿完工", 2, "拉6:15"),
           ("445", "🧱", "尼希米修城", "尼希米回耶路撒冷修筑城墙", 2, "尼2:1"),
           ("约430", "☀️", "玛拉基", "最后一位旧约先知；应许以利亚与立约的使者", 2, "玛3:1 玛4:5")]
-    it = [dict(n=y, e=e, lab=l, full=E(f), g=g, refs=RS(r), flow=f"主前 {y}") for y, e, l, f, g, r in ev]
+    it = [dict(n=y, e=e, lab=l, full=E(f), g=g, refs=RS(r), flow=f"主前 {y}", href="#chrono") for y, e, l, f, g, r in ev]
     return generic("mmx-history", "图标记忆地图 · 四百年大事 20 幅", it, G, M5("帝国结构", "亚述 · 巴比伦 · 波斯 · 以色列内部", "年代脉络", "按年代依次排列", "经文出处"), flow_title="年代脉络")
 
 def atlas():
