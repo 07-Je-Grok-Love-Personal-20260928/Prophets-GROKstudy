@@ -1,0 +1,366 @@
+{
+ "results": {
+  "atlas@360": {
+   "sw": 360,
+   "vw": 360,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16
+   },
+   "toc": {
+    "min": 220,
+    "max": 336
+   }
+  },
+  "atlas@390": {
+   "sw": 390,
+   "vw": 390,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "video": 1,
+    "mp4": 1,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16,
+    "live": 1
+   },
+   "toc": {
+    "min": 220,
+    "max": 366
+   }
+  },
+  "atlas@430": {
+   "sw": 430,
+   "vw": 430,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16
+   },
+   "toc": {
+    "min": 220,
+    "max": 406
+   }
+  },
+  "atlas@768": {
+   "sw": 768,
+   "vw": 768,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16
+   },
+   "toc": {
+    "min": 220,
+    "max": 744
+   }
+  },
+  "atlas@1024": {
+   "sw": 1024,
+   "vw": 1024,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16
+   },
+   "toc": {
+    "min": 220,
+    "max": 1000
+   }
+  },
+  "atlas@1440": {
+   "sw": 1440,
+   "vw": 1440,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "video": 1,
+    "mp4": 1,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16,
+    "live": 1
+   },
+   "toc": {
+    "min": 200,
+    "max": 760
+   }
+  },
+  "atlas@1920": {
+   "sw": 1920,
+   "vw": 1920,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 8,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 12,
+    "mapTab_c": 13,
+    "legend": 13,
+    "zoom": 26,
+    "flip": 0,
+    "flipAll": 0,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 18,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 8,
+    "tocL3": 16
+   },
+   "toc": {
+    "min": 200,
+    "max": 760
+   }
+  }
+ },
+ "interactions": {
+  "tocTab": 14,
+  "details": 42,
+  "cloze": 14,
+  "clozeReveal": 56,
+  "plain": 14,
+  "theme": 14,
+  "mapTab_t": 84,
+  "mapTab_c": 91,
+  "legend": 91,
+  "zoom": 182,
+  "flip": 0,
+  "flipAll": 0,
+  "recite": 0,
+  "reciteLine": 0,
+  "mmxMaps": 7,
+  "mmxModes": 35,
+  "verseOpen": 84,
+  "verseClose2": 28,
+  "verseEsc": 28,
+  "verseOutside": 28,
+  "tocToggle": 126,
+  "tocLevel": 28,
+  "tocDrag": 14,
+  "tocL1": 28,
+  "tocL2": 56,
+  "tocL3": 112,
+  "video": 2,
+  "mp4": 2,
+  "live": 2
+ },
+ "misses": [],
+ "mmx_fit_heights": {
+  "atlas@360": [
+   [
+    "mmx-atlas",
+    279
+   ]
+  ],
+  "atlas@390": [
+   [
+    "mmx-atlas",
+    227
+   ]
+  ],
+  "atlas@430": [
+   [
+    "mmx-atlas",
+    215
+   ]
+  ],
+  "atlas@768": [
+   [
+    "mmx-atlas",
+    197
+   ]
+  ],
+  "atlas@1024": [
+   [
+    "mmx-atlas",
+    197
+   ]
+  ],
+  "atlas@1440": [
+   [
+    "mmx-atlas",
+    246
+   ]
+  ],
+  "atlas@1920": [
+   [
+    "mmx-atlas",
+    197
+   ]
+  ]
+ }
+}

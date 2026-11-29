@@ -1,0 +1,10 @@
+✅ minor1 360 
+✅ minor1 390 
+✅ minor1 430 
+✅ minor1 768 
+✅ minor1 1024 
+✅ minor1 1440 
+✅ minor1 1920 
+internal link/asset misses: []
+interactions: {"tocTab": 14, "details": 42, "cloze": 14, "clozeReveal": 385, "plain": 14, "theme": 14, "mapTab_t": 28, "mapTab_c": 28, "legend": 28, "zoom": 56, "flip": 0, "flipAll": 0, "story": 42, "quiz": 105, "recite": 0, "reciteLine": 0, "mmxMaps": 7, "mmxModes": 35, "verseOpen": 84, "verseClose2": 28, "verseEsc": 28, "verseOutside": 28, "tocToggle": 588, "tocLevel": 28, "tocDrag": 14, "tocL1": 56, "tocL2": 252, "tocL3": 812, "video": 2, "mp4": 2, "live": 2}
+FAILS 0
