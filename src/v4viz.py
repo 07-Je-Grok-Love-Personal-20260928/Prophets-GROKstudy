@@ -79,7 +79,7 @@ def peaks_svg():
          '<g font-size="16" font-weight="800"><text x="310" y="120" text-anchor="middle" fill="#ff9f43">近山：列国与被掳</text><text x="560" y="85" text-anchor="middle" fill="#f2c14e">中山：基督第一次来临</text><text x="800" y="50" text-anchor="middle" fill="#a98bff">远山：基督再来</text></g>',
          '<g font-size="13" fill="currentColor" opacity=".85"><text x="310" y="200" text-anchor="middle">722 · 586 · 539</text><text x="560" y="180" text-anchor="middle">十字架 · 复活 · 五旬节</text><text x="800" y="160" text-anchor="middle">审判 · 复活 · 新天新地</text></g>',
          '<g><circle cx="40" cy="232" r="16" fill="#2ed3c6"/><text x="40" y="238" text-anchor="middle" font-size="16">👁️</text><text x="40" y="276" text-anchor="middle" font-size="13" fill="currentColor">先知</text>',
-         '<line x1="58" y1="228" x2="790" y2="64" stroke="#2ed3c6" stroke-dasharray="6 6" opacity=".7"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2.4s" repeatCount="indefinite"/></line></g>',
+         '<line x1="58" y1="228" x2="790" y2="64" stroke="#2ed3c6" stroke-dasharray="6 6" opacity=".7"></line></g>',
          '</svg>']
     return "".join(o)
 def remnant_svg():
