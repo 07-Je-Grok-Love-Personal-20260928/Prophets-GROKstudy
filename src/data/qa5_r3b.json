@@ -1,0 +1,382 @@
+{
+ "results": {
+  "ezekiel@360": {
+   "sw": 360,
+   "vw": 360,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21
+   },
+   "toc": {
+    "min": 220,
+    "max": 336
+   }
+  },
+  "ezekiel@390": {
+   "sw": 390,
+   "vw": 390,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "video": 1,
+    "mp4": 1,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21,
+    "live": 1
+   },
+   "toc": {
+    "min": 220,
+    "max": 366
+   }
+  },
+  "ezekiel@430": {
+   "sw": 430,
+   "vw": 430,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21
+   },
+   "toc": {
+    "min": 220,
+    "max": 406
+   }
+  },
+  "ezekiel@768": {
+   "sw": 768,
+   "vw": 768,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21
+   },
+   "toc": {
+    "min": 220,
+    "max": 744
+   }
+  },
+  "ezekiel@1024": {
+   "sw": 1024,
+   "vw": 1024,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21
+   },
+   "toc": {
+    "min": 220,
+    "max": 1000
+   }
+  },
+  "ezekiel@1440": {
+   "sw": 1440,
+   "vw": 1440,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "video": 1,
+    "mp4": 1,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21,
+    "live": 1
+   },
+   "toc": {
+    "min": 200,
+    "max": 760
+   }
+  },
+  "ezekiel@1920": {
+   "sw": 1920,
+   "vw": 1920,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 19,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21
+   },
+   "toc": {
+    "min": 200,
+    "max": 760
+   }
+  }
+ },
+ "interactions": {
+  "tocTab": 14,
+  "details": 42,
+  "cloze": 14,
+  "clozeReveal": 133,
+  "plain": 14,
+  "theme": 14,
+  "mapTab_t": 14,
+  "mapTab_c": 21,
+  "legend": 21,
+  "zoom": 42,
+  "flip": 0,
+  "flipAll": 0,
+  "story": 7,
+  "quiz": 35,
+  "recite": 0,
+  "reciteLine": 0,
+  "mmxMaps": 7,
+  "mmxModes": 35,
+  "verseOpen": 84,
+  "verseClose2": 28,
+  "verseEsc": 28,
+  "verseOutside": 28,
+  "tocToggle": 98,
+  "tocLevel": 28,
+  "tocDrag": 14,
+  "tocL1": 14,
+  "tocL2": 42,
+  "tocL3": 147,
+  "video": 2,
+  "mp4": 2,
+  "live": 2
+ },
+ "misses": [],
+ "mmx_fit_heights": {
+  "ezekiel@360": [
+   [
+    "mmx-ezekiel",
+    500
+   ]
+  ],
+  "ezekiel@390": [
+   [
+    "mmx-ezekiel",
+    416
+   ]
+  ],
+  "ezekiel@430": [
+   [
+    "mmx-ezekiel",
+    416
+   ]
+  ],
+  "ezekiel@768": [
+   [
+    "mmx-ezekiel",
+    392
+   ]
+  ],
+  "ezekiel@1024": [
+   [
+    "mmx-ezekiel",
+    344
+   ]
+  ],
+  "ezekiel@1440": [
+   [
+    "mmx-ezekiel",
+    490
+   ]
+  ],
+  "ezekiel@1920": [
+   [
+    "mmx-ezekiel",
+    295
+   ]
+  ]
+ }
+}

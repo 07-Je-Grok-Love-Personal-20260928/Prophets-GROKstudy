@@ -1,0 +1,31 @@
+✅ minor2 360 
+✅ minor2 390 
+✅ minor2 430 
+✅ minor2 768 
+✅ minor2 1024 
+✅ minor2 1440 
+✅ minor2 1920 
+✅ minor3 360 
+✅ minor3 390 
+✅ minor3 430 
+✅ minor3 768 
+✅ minor3 1024 
+✅ minor3 1440 
+✅ minor3 1920 
+✅ sources 360 
+✅ sources 390 
+✅ sources 430 
+✅ sources 768 
+✅ sources 1024 
+✅ sources 1440 
+✅ sources 1920 
+✅ themes 360 
+✅ themes 390 
+✅ themes 430 
+✅ themes 768 
+✅ themes 1024 
+✅ themes 1440 
+✅ themes 1920 
+internal link/asset misses: []
+interactions: {"tocTab": 56, "details": 182, "cloze": 56, "clozeReveal": 504, "plain": 56, "theme": 56, "mapTab_t": 35, "mapTab_c": 35, "legend": 35, "zoom": 70, "flip": 0, "flipAll": 0, "story": 42, "quiz": 140, "recite": 0, "reciteLine": 0, "mmxMaps": 21, "mmxModes": 105, "verseOpen": 252, "verseClose2": 84, "verseEsc": 84, "verseOutside": 84, "tocToggle": 728, "tocLevel": 112, "tocDrag": 56, "tocL1": 119, "tocL2": 336, "tocL3": 973, "video": 4, "mp4": 4, "live": 4}
+FAILS 0

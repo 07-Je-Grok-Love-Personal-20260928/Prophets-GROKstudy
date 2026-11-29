@@ -121,6 +121,10 @@ def drag(pg, cdp, mob, to_x):
         pg.mouse.move(x0, y0); pg.mouse.down(); pg.mouse.move(to_x, y0, steps=8); pg.mouse.up()
     pg.wait_for_timeout(120)
 fails = 0; out = {}; inter_tot = {}; MMXH = {}
+import urllib.request
+def _alive():
+    try: urllib.request.urlopen(f"http://127.0.0.1:{PORT}/sw.js", timeout=3); return True
+    except Exception: return False
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     def run_one(b, pg_, w):
@@ -174,6 +178,10 @@ with sync_playwright() as p:
     for pg_ in PAGES:
         for w in WS:
             for attempt in range(3):
+                if srv.poll() is not None or not _alive():
+                    try: srv.kill()
+                    except Exception: pass
+                    srv = subprocess.Popen(["python3", "-m", "http.server", str(PORT)], cwd=D, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
                 try:
                     run_one(b, pg_, w); break
                 except Exception as ex:
