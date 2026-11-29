@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(R, "docs")
 PAGES = sys.argv[1:] or [f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html")]
 WS = [360, 390, 430, 768, 1024, 1440, 1920]
-PORT = 8733
+PORT = int(os.environ.get("QAPORT", "8733"))
 srv = subprocess.Popen(["python3", "-m", "http.server", str(PORT)], cwd=D, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 CHECK = r"""()=>{const vw=document.documentElement.clientWidth;const over=[];
 const skip='.sky,.era,.profile,.tw,.mind,.emp,.scene,.gm-view,.lm,svg,.toc,.nav,pre,.leaflet-container,.vbox';
@@ -178,5 +178,5 @@ for f in ids:
         if not os.path.exists(os.path.join(D, src)): xm.append((f, "asset", src))
 print("internal link/asset misses:", xm); fails += len(xm)
 print("interactions:", json.dumps(inter_tot, ensure_ascii=False))
-json.dump(dict(results=out, interactions=inter_tot, misses=xm), open(os.path.join(R, "src", "data", "qa4_report.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(dict(results=out, interactions=inter_tot, misses=xm), open(os.path.join(R, "src", "data", os.environ.get("QAREP", "qa4_report.json")), "w"), ensure_ascii=False, indent=1)
 print("FAILS", fails); sys.exit(1 if fails else 0)
