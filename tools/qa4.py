@@ -6,12 +6,12 @@ import os, sys, json, re, subprocess, time
 from playwright.sync_api import sync_playwright
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(R, "docs")
 PAGES = sys.argv[1:] or [f[:-5] for f in sorted(os.listdir(D)) if f.endswith(".html")]
-WS = [360, 390, 430, 768, 1024, 1440, 1920]
+WS = [int(x) for x in os.environ.get("QAWS", "360,390,430,768,1024,1440,1920").split(",")]
 PORT = int(os.environ.get("QAPORT", "8733"))
 srv = subprocess.Popen(["python3", "-m", "http.server", str(PORT)], cwd=D, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 CHECK = r"""()=>{const vw=document.documentElement.clientWidth;const over=[];
 const skip='.sky,.era,.profile,.tw,.mind,.emp,.scene,.gm-view,.lm,svg,.toc,.nav,pre,.leaflet-container,.vbox';
-document.querySelectorAll('body *').forEach(e=>{if(e.closest(skip))return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
+document.querySelectorAll('body *').forEach(e=>{if(e.closest(skip))return;if(e.checkVisibility&&!e.checkVisibility({contentVisibilityAuto:true}))return;/* 被 content-visibility 跳过渲染的离屏内容返回的是旧几何，不算溢出 */const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
  const cs=getComputedStyle(e);if(cs.position==='fixed'||cs.visibility==='hidden'||cs.display==='none')return;
  if(r.right>vw+1||r.left<-1)over.push(e.tagName+'.'+String(e.className).slice(0,40)+' ['+Math.round(r.left)+','+Math.round(r.right)+']')});
 const SEL='.toc-tools,.toc-tabs,.lvb,.tree .row,.grid,.flow,.chips,.mx-tabs,.tools,.pager,.lm-bar,.vact,.op,.dots,.gm-bar,.msteps,.ess .pil,.ane,.vids,.gm-leg,.sbar,.anno .lg,.fab,.top';
