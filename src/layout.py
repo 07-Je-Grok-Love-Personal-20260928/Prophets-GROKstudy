@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 import re, html as H
 from lib import VER
-PAGES = [("index", "🏠 首页"), ("bible", "📖 整本圣经"), ("history", "🏺 史地文化"), ("atlas", "🗺️ 地图集"), ("isaiah", "👑 以赛亚书"), ("jeremiah", "😢 耶利米·哀歌"),
+PAGES = [("index", "🏠 首页"), ("bible", "📖 整本圣经"), ("history", "🏺 史地文化"), ("atlas", "🗺️ 地图集"), ("themes", "🧵 主题追踪"), ("isaiah", "👑 以赛亚书"), ("jeremiah", "😢 耶利米·哀歌"),
          ("ezekiel", "🔥 以西结书"), ("daniel", "🦁 但以理书"), ("minor1", "🦅 亚述期小先知"), ("minor2", "⚔️ 巴比伦期小先知"), ("minor3", "🏛️ 波斯期小先知"),
          ("confessions", "📚 信条对照"), ("creeds", "✨ 三大信经"), ("compare", "⚖️ 信经对比"), ("memory", "🧠 速记自测"), ("sources", "🔖 来源")]
 TITLE = "先知书 · 欧陆改革宗深读"
-GROUPS = [("🧭 导论 · 史地", ["index", "bible", "history", "atlas"]), ("👑 大先知书", ["isaiah", "jeremiah", "ezekiel", "daniel"]),
+GROUPS = [("🧭 导论 · 史地", ["index", "bible", "history", "atlas", "themes"]), ("👑 大先知书", ["isaiah", "jeremiah", "ezekiel", "daniel"]),
           ("🦅 十二小先知", ["minor1", "minor2", "minor3"]), ("📚 信条 · 记忆", ["confessions", "creeds", "compare", "memory", "sources"])]
 CN = re.compile(r'^((?:<[^>]+>|[^\w<])*?\s*)(?:[一二三四五六七八九十]+、|\d+[\.、]\s*)')
 def outline(body):
@@ -45,6 +45,7 @@ PARTS = {
  "bible": [("canon", "b-a", "📚", "正典与主线"), ("covenant", "b-b", "🔗", "神学骨架：约与职分"), ("reading", "b-c", "🔍", "读法与金线")],
  "history": [("chrono", "h-time", "⏳", "时间：年代 · 帝国 · 列王"), ("map", "h-space", "🌍", "空间与文化：地图 · 古近东"), ("treaty", "h-cov", "📜", "约与世界：条约 · 被掳 · 考古")],
  "atlas": [("atl-how", "a-use", "🧭", "用法"), ("atl-land", "a-maps", "🗺️", "十一幅地图（五组）"), ("atl-anim", "a-media", "🎬", "动画 · 视频 · 来源")],
+ "themes": [("th-ane", "t-read", "📖", "读法：古近东 · 文体 · 诉讼"), ("th-dotl", "t-trace", "🧵", "主题追踪：耶和华的日子 · 余民"), ("th-nt", "t-christ", "✝️", "基督：新约引用 · 传讲路径")],
  "confessions": [("conf-what", "c-know", "🧾", "认识三项联合信条"), ("conf-themes", "c-th", "🔍", "逐主题对照"), ("conf-idx", "c-more", "🔎", "索引 · 比较 · 关系")],
  "compare": [("cmp-id", "k-who", "🪪", "是什么：身份与对比"), ("cmp-heresy", "k-why", "🛡️", "为什么：异端 · 历史 · 和子"), ("cmp-why", "k-so", "🧠", "所以：三个的必要 · 连接 · 自测")],
  "creeds": [("cr-how", "r-how", "🧠", "方法"), ("cr-apostles", "r-text", "📜", "三大信经干净背诵版"), ("cr-hist", "r-link", "🔗", "连接先知书")],
@@ -97,7 +98,7 @@ def page(slug, title, body, desc=""):
 <link rel="stylesheet" href="assets/site.css?v={VER}">{SPEC}</head><body>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav><button class="ib" id="thBtn" aria-label="切换深色/羊皮纸主题">🌓</button></header>
-<div class="wrap"><aside class="toc" id="toc" aria-label="目录"><div class="toc-hd"><div class="toc-tabs" role="tablist"><button role="tab" data-tt="page" aria-selected="true">📑 本页目录</button><button role="tab" data-tt="site" aria-selected="false">🗂️ 全站 16 页</button></div></div><div class="toc-bd"><div class="toc-pane on" data-tt="page"><h5>{H.escape(title)}</h5><input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="toc-tools"><span class="lvb" role="group" aria-label="展开到第几级"><button class="ib" data-lv="1">一级</button><button class="ib" data-lv="2">二级</button><button class="ib" data-lv="3">三级</button></span><button class="ib" id="tocAll" title="全部展开 / 全部收起">⇅ 全部</button><button class="ib" id="tocWrap" aria-pressed="false" title="长标题：换行 / 单行（可拖宽目录）">↔ 单行</button></div><nav class="tree" aria-label="本页三级目录"><ol>{tc}</ol></nav></div><div class="toc-pane" data-tt="site"><nav class="site" aria-label="全站页面">{sitenav(slug)}</nav></div></div><div class="toc-rs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击恢复）" tabindex="0"><i></i></div></aside><div class="scrim"></div>
+<div class="wrap"><aside class="toc" id="toc" aria-label="目录"><div class="toc-hd"><div class="toc-tabs" role="tablist"><button role="tab" data-tt="page" aria-selected="true">📑 本页目录</button><button role="tab" data-tt="site" aria-selected="false">🗂️ 全站 17 页</button></div></div><div class="toc-bd"><div class="toc-pane on" data-tt="page"><h5>{H.escape(title)}</h5><input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="toc-tools"><span class="lvb" role="group" aria-label="展开到第几级"><button class="ib" data-lv="1">一级</button><button class="ib" data-lv="2">二级</button><button class="ib" data-lv="3">三级</button></span><button class="ib" id="tocAll" title="全部展开 / 全部收起">⇅ 全部</button><button class="ib" id="tocWrap" aria-pressed="false" title="长标题：换行 / 单行（可拖宽目录）">↔ 单行</button></div><nav class="tree" aria-label="本页三级目录"><ol>{tc}</ol></nav></div><div class="toc-pane" data-tt="site"><nav class="site" aria-label="全站页面">{sitenav(slug)}</nav></div></div><div class="toc-rs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击恢复）" tabindex="0"><i></i></div></aside><div class="scrim"></div>
 <main id="main">{sections(body)}{pager}{NOTES}</main></div>
 <footer>📜 {TITLE} · 版本 {VER} · GROKstudy · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy" target="_blank" rel="noopener">GitHub</a></footer>
 <div class="fab"><button class="ib" id="toTop" aria-label="回到顶部">⬆</button></div>

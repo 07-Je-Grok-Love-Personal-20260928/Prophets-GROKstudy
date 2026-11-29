@@ -156,6 +156,9 @@ def book(d):
     o.append(grid([f'<div class="card reveal" style="--c:{c}"><h4>📌 基本资料</h4>{kv(d["glance"])}</div>',
                    f'<div class="card reveal" style="--c:{c}"><h4>🔑 钥字 · 钥节</h4><p>{d["keys"]}</p>{"".join(V(v) for v in d["kv"])}</div>'], 320))
     o.append(mnem(*d["mnem"]))
+    import v4viz
+    if p in v4viz.P:
+        o.append(H4(p + "-prof", "🪪", "先知档案：人物 · 年代 · 处境")); o.append(v4viz.profile(p))
     if p in VID:
         o.append(H4(p + "-vid", "🎬", "视频导览（BibleProject 中文）")); o.append(vids(p))
     # 2 处境
@@ -182,11 +185,15 @@ def book(d):
     o.append(story(d["story"], c))
     if d.get("extra"): o.append(_demote(d["extra"]))
     # 4 神学
+    if p in v4viz.P:
+        o.append(H4(p + "-genre", "🎼", "文体与读法")); o.append(v4viz.genre_guide(p))
     o.append(H3(p + "-p4", "🔗", "神学：圣约 · 基督 · 信条"))
     o.append(H4(p + "-cov", "🔗", "圣经神学 · 圣约神学"))
     o.append(d["cov"])
     o.append(H4(p + "-xp", "✝️", "指向基督"))
     o.append(d["christ"])
+    if p in v4viz.PR:
+        o.append(H4(p + "-preach", "🗣️", "怎样从本卷传讲基督")); o.append(v4viz.preach(p))
     o.append(H4(p + "-conf", "📜", "信条对照（三项联合信条 · 逐字）"))
     o.append(_demote(d["conf"]))
     # 5 释读
