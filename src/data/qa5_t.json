@@ -1,0 +1,138 @@
+{
+ "results": {
+  "isaiah@390": {
+   "sw": 390,
+   "vw": 390,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 27,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 2,
+    "mapTab_c": 3,
+    "legend": 3,
+    "zoom": 6,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "quiz": 5,
+    "recite": 0,
+    "reciteLine": 0,
+    "video": 1,
+    "mp4": 1,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 12,
+    "verseClose2": 4,
+    "verseEsc": 4,
+    "verseOutside": 4,
+    "tocToggle": 14,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 2,
+    "tocL2": 6,
+    "tocL3": 21,
+    "live": 1
+   },
+   "toc": {
+    "min": 220,
+    "max": 366
+   }
+  },
+  "creeds@390": {
+   "sw": 390,
+   "vw": 390,
+   "over": [],
+   "ovl": [],
+   "miss": [],
+   "errs": [],
+   "n": {
+    "tocTab": 2,
+    "details": 6,
+    "cloze": 2,
+    "clozeReveal": 2,
+    "plain": 2,
+    "theme": 2,
+    "mapTab_t": 0,
+    "mapTab_c": 0,
+    "legend": 0,
+    "zoom": 0,
+    "flip": 0,
+    "flipAll": 0,
+    "story": 1,
+    "recite": 6,
+    "reciteLine": 70,
+    "mmxMaps": 1,
+    "mmxModes": 5,
+    "verseOpen": 0,
+    "verseClose2": 0,
+    "verseEsc": 0,
+    "verseOutside": 0,
+    "tocToggle": 8,
+    "tocLevel": 4,
+    "tocDrag": 2,
+    "tocL1": 4,
+    "tocL2": 5,
+    "tocL3": 4
+   },
+   "toc": {
+    "min": 220,
+    "max": 366
+   }
+  }
+ },
+ "interactions": {
+  "tocTab": 4,
+  "details": 12,
+  "cloze": 4,
+  "clozeReveal": 29,
+  "plain": 4,
+  "theme": 4,
+  "mapTab_t": 2,
+  "mapTab_c": 3,
+  "legend": 3,
+  "zoom": 6,
+  "flip": 0,
+  "flipAll": 0,
+  "story": 2,
+  "quiz": 5,
+  "recite": 6,
+  "reciteLine": 70,
+  "video": 1,
+  "mp4": 1,
+  "mmxMaps": 2,
+  "mmxModes": 10,
+  "verseOpen": 12,
+  "verseClose2": 4,
+  "verseEsc": 4,
+  "verseOutside": 4,
+  "tocToggle": 22,
+  "tocLevel": 8,
+  "tocDrag": 4,
+  "tocL1": 6,
+  "tocL2": 11,
+  "tocL3": 25,
+  "live": 1
+ },
+ "misses": [],
+ "mmx_fit_heights": {
+  "isaiah@390": [
+   [
+    "mmx-isaiah",
+    589
+   ]
+  ],
+  "creeds@390": [
+   [
+    "mmx-creeds",
+    243
+   ]
+  ]
+ }
+}

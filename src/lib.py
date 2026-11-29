@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible, rcuv, vref
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261129-v4"
+VER = "20261129-v5"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -47,6 +47,7 @@ NOTE_TXT = {
  "stories": '<li><b>📚 《圣经故事》篇章</b>：链接取自 ccifellowship.org 的《圣经故事》（改革宗立场的家庭读本）。</li>',
  "compare": '<li><b>⚖️ 对比表引文</b>：表中带“使/尼/亚”标记的引号内文字，均由程序断言为 CCI 信经原文的逐字片段。</li>',
  "creeds": '<li><b>✨ 信经全文</b>：三大信经全文逐字取自 ccifellowship.org《赞美诗集》信经部分；背诵版逐行拼接后与原文逐字相等（程序验证）。</li>',
+ "mmx": '<li><b>🧠 图标记忆地图</b>：参照本系列《三项联合信条》学习站（海德堡 52 主日图标地图）的做法，每张图有五种模式——<b>一屏图块</b>（每章/每项一个图块，短标题完整显示、不截断，尽量一屏看完）、<b>完整标题</b>（逐卷图取《和合本修订版》各章段落标题；“承上”表示该章没有新段落标题，沿用上一段）、<b>结构</b>（本卷大纲分段）、<b>圣约脉络 / 历史脉络</b>（逐卷图按各章主调着色：审判、呼召、盼望、基督、叙事·祷告——这是帮助记忆审判与盼望交替节律的粗分，不是唯一的分法）、<b>关键词谱</b>（关键词在各章出现的次数，由程序从《和合本修订版》正文统计；颜色越深次数越多，右侧是次数最多的三章）。章图块本身就是经文出处，点按即弹出该章段落标题，再点或按 Esc 收起。图标与短标题是本站的学习辅助，不是经文或信条原文。</li>',
  "confs": '<li><b>📚 信条对照</b>：本页所有信条引文均取自 ccifellowship.org，并经程序逐条比对。</li>',
 }
 def notes_html(extra=""):

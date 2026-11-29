@@ -120,3 +120,24 @@ if('requestIdleCallback' in window)requestIdleCallback(lateInit,{timeout:700});e
 // 离线缓存（Service Worker：同源页面与资源）
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v='+VV).catch(function(){})})}
 })();
+/* v5 图标记忆地图：五种模式切换 · 滑动指示条 · 进入视口错落进场（只动 transform/opacity） */
+(function(){
+var maps=document.querySelectorAll('[data-mmx]');if(!maps.length)return;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ind(m){var on=m.querySelector('.mmx-tab.on'),i=m.querySelector('.mmx-ind');if(!on||!i)return;
+  i.style.setProperty('--x',on.offsetLeft+'px');i.style.setProperty('--y',on.offsetTop+'px');i.style.setProperty('--h',on.offsetHeight+'px');i.style.setProperty('--s',(on.offsetWidth/100).toFixed(3))}
+function play(p){if(RM||!p)return;p.classList.remove('play');void p.offsetWidth;p.classList.add('play');clearTimeout(p._t);p._t=setTimeout(function(){p.classList.remove('play')},1400)}
+function show(m,k,anim){var tabs=m.querySelectorAll('.mmx-tab'),ps=m.querySelectorAll('.mmx-pane'),cur=null;
+  tabs.forEach(function(t){var on=t.dataset.p===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+  ps.forEach(function(p){var on=p.dataset.p===k;if(on){p.hidden=false;cur=p}else p.hidden=true});
+  ind(m);if(anim)play(cur)}
+maps.forEach(function(m){m.querySelector('.mmx-tabs').addEventListener('click',function(e){var t=e.target.closest('.mmx-tab');if(!t)return;show(m,t.dataset.p,true)});
+  m.querySelector('.mmx-tabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var ts=[].slice.call(m.querySelectorAll('.mmx-tab')),i=ts.indexOf(document.activeElement);if(i<0)return;
+    var n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];n.focus();show(m,n.dataset.p,true);e.preventDefault()});
+  m.querySelectorAll('.mmx-tab').forEach(function(t){t.tabIndex=t.classList.contains('on')?0:-1})});
+function idle(f){(window.requestIdleCallback||function(c){setTimeout(c,60)})(f)}
+idle(function(){maps.forEach(ind)});
+var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){maps.forEach(ind)})},{passive:true});
+if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);ind(e.target);play(e.target.querySelector('.mmx-pane:not([hidden])'))}})},{rootMargin:'0px 0px -10% 0px'});
+  maps.forEach(function(m){io.observe(m)})}
+})();
