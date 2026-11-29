@@ -501,3 +501,102 @@ html[data-theme=paper]{--acc1:#5b48e0;--acc2:#c83d7e;--acc3:#c27400}
 html[data-theme=paper] .vr{--rfc:#9a5a00}
 .chip{background:linear-gradient(135deg,color-mix(in srgb,var(--acc1) 16%,transparent),color-mix(in srgb,var(--acc2) 10%,transparent))}
 .toc{touch-action:pan-y}
+/* ===== v5 图标记忆地图（五种模式） ===== */
+.mmx{position:relative;margin:12px 0 22px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--glass);font-family:var(--sans);line-height:1.3;contain:layout paint}
+.mmx-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px}
+.mmx-h>b{font-size:15px;color:var(--hd)}
+.mmx-tabs{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.mmx-tab{position:relative;z-index:1;appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:4px 10px;font:600 13px/1.25 var(--sans);cursor:pointer;transition:color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.mmx-tab:hover{color:var(--hd)}
+.mmx-tab.on{color:var(--hd);border-color:color-mix(in srgb,var(--pink) 60%,transparent)}
+.mmx-tab:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.mmx-ind{position:absolute;left:0;top:0;width:100px;height:var(--h,26px);border-radius:999px;background:color-mix(in srgb,var(--pink) 24%,transparent);transform-origin:0 0;transform:translate(var(--x,0),var(--y,0)) scaleX(var(--s,0));transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:0}
+.mmx-k{display:flex;flex-wrap:wrap;gap:2px 9px;margin:0 0 6px;font-size:11.5px;color:var(--ink2);line-height:1.3}
+.mmx-k span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.mmx-k i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.mmx-pane[hidden]{display:none!important}
+/* 图块 */
+.mmx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:5px}
+.mmx .mt{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:4px 3px 5px;border-radius:9px;text-align:center;cursor:pointer;
+  background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 34%,transparent);border-top:3px solid var(--c);color:var(--ink);transition:transform .18s ease,background-color .18s;-webkit-tap-highlight-color:transparent}
+.mmx .mt b{display:flex;align-items:center;justify-content:center;gap:3px;font:700 11px/1.15 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mmx .mt b i{font-style:normal;font-size:15px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.mmx .mt small{display:block;margin-top:2px;font:600 11.5px/1.2 var(--sans);color:var(--ink);overflow-wrap:anywhere;word-break:break-all}
+.mmx .mt:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 24%,transparent)}
+.mmx .mt:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.mmx .mt.vr.on{background:color-mix(in srgb,var(--c) 34%,transparent);border-bottom-style:solid}
+.mmx .mt.vr{white-space:normal}
+/* 完整标题 */
+.mmx-full{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:5px}
+.mmx .mf{all:unset;box-sizing:border-box;display:grid;grid-template-columns:20px auto minmax(0,1fr);align-items:start;gap:2px 6px;padding:5px 7px;border-radius:9px;cursor:pointer;background:color-mix(in srgb,var(--c) 10%,transparent);border-left:3px solid var(--c);color:var(--ink);text-decoration:none;white-space:normal}
+.mmx .mf>i{font-style:normal;font-size:15px;line-height:1.3}.mmx .mf>b{font:700 12px/1.6 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.mmx .mf em{display:block;font:700 13px/1.35 var(--sans);font-style:normal;color:var(--hd)}.mmx .mf small{display:block;font-size:12px;line-height:1.4;color:var(--ink2)}
+.mmx .mf:hover{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.mmx .mf.vr.on{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.mmx-cv{display:inline-block;margin:3px 4px 0 0;padding:0 6px;border-radius:999px;font-size:11px;line-height:1.6;background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--ink)}
+.mmx-cv.s{background:color-mix(in srgb,var(--gold) 34%,transparent);font-weight:700}
+/* 结构带 */
+.mmx-bands{display:grid;gap:7px}
+.mmx-band{padding:6px 6px 7px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.mmx-band h5{margin:0 0 5px;font:800 13px/1.3 var(--sans);color:var(--hd)}.mmx-band h5 small{font-weight:500;color:var(--ink2);font-size:11.5px;margin-left:4px}
+.mmx-flow .mmx-band+.mmx-band::before{content:"↓";display:block;text-align:center;margin:-6px 0 2px;font-size:12px;color:var(--mut)}
+.mmx-yr{margin:0 0 5px;font-size:11.5px;color:var(--ink2);line-height:1.45}
+.mmx-crs{display:grid;gap:4px}
+.mmx-cr{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:12.5px}
+.mmx-cr b{white-space:nowrap;font-weight:700}
+/* 节律条 */
+.mmx-bar{display:flex;gap:1px;height:26px;margin:2px 0 8px;align-items:stretch}
+.mmx-bar i{flex:1 1 0;min-width:0;border-radius:2px;background:var(--c);transform-origin:50% 100%}
+.mmx-bar.mini{height:14px;margin:0}
+/* 关键词谱 */
+.mmx-heat{display:grid;gap:5px}
+.mmx-kr,.mmx-kh{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 6px;align-items:center}
+.mmx-kr>b{font:700 12px/1.25 var(--sans);color:var(--hd)}.mmx-kr>b small{display:block;font-weight:500;color:var(--mut);font-size:10.5px}
+.mmx-cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1px;height:20px}
+.mmx-cells i{display:block;border-radius:2px;background:var(--c)}
+.mmx-kh .mmx-cells{height:auto}.mmx-kh .mmx-cells i{background:none;font-style:normal;font-size:11px;text-align:center;line-height:1.2;overflow:hidden}
+.mmx-pk{grid-column:2;display:flex;flex-wrap:wrap;gap:3px 5px}
+.mmx .mc{font-size:11.5px;line-height:1.5;padding:0 5px;border-radius:6px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c,var(--gold)) 16%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--gold)) 32%,transparent)}
+.mmx .mc.vr{border-bottom:1px solid color-mix(in srgb,var(--c,var(--gold)) 32%,transparent);font-weight:600}
+/* 通用：脉络步骤 · 经文谱 */
+.mmx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;counter-reset:st}
+.mmx-steps li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 6px;align-items:center;padding:5px 7px;border-radius:10px;background:color-mix(in srgb,var(--c) 11%,transparent);border-left:3px solid var(--c);counter-increment:st}
+.mmx-steps .mmx-fi{grid-row:1/3;font-size:17px;text-align:center}.mmx-steps b{font:700 12.5px/1.3 var(--sans);color:var(--hd)}.mmx-steps b::before{content:counter(st) ". ";color:var(--mut);font-weight:600}
+.mmx-steps small{font-size:11px;line-height:1.3;color:var(--ink2)}
+.mmx-refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 10px}
+.mmx-ref{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px;align-items:baseline;padding:4px 6px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,transparent);font-size:12.5px;line-height:1.5}
+.mmx-ref b{font-weight:700;color:var(--hd)}.mmx-ref span{display:flex;flex-wrap:wrap;gap:3px 5px}.mmx-ref em{color:var(--mut);font-style:normal}
+/* 手机：通栏、无边距、六列紧凑 */
+@media (max-width:719px){
+  .mmx{margin-left:calc(-1*clamp(14px,3vw,46px));margin-right:calc(-1*clamp(14px,3vw,46px));border-radius:0;border-left:0;border-right:0;padding:8px 4px 10px}
+  .mmx-h,.mmx-tabs,.mmx-k{padding:0 4px}
+  .mmx-g.fit{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+  .mmx-g.fit.c17,.mmx-g.fit.c12{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mmx .mt{padding:3px 1px 4px;border-radius:7px}
+  .mmx .mt b{font-size:10px}.mmx .mt b i{font-size:13px}
+  .mmx .mt small{font-size:10.5px;line-height:1.15;margin-top:1px}
+  .mmx-tab{padding:3px 9px;font-size:12.5px}
+  .mmx-full{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .mmx .mf{grid-template-columns:auto minmax(0,1fr);padding:4px 5px}.mmx .mf>i{display:none}
+  .mmx .mf em{font-size:12px}.mmx .mf small{font-size:11px;line-height:1.35}
+  .mmx-band{padding:5px 3px 6px}.mmx-band .mmx-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+  .mmx-gen .mmx-band .mmx-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mmx-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.mmx-steps li{padding:4px 5px}
+  .mmx-refs{grid-template-columns:minmax(0,1fr)}.mmx-ref{grid-template-columns:7em minmax(0,1fr)}
+  .mmx-kr,.mmx-kh{grid-template-columns:4.6em minmax(0,1fr)}
+}
+@media (max-width:359px){.mmx-g.fit{grid-template-columns:repeat(5,minmax(0,1fr))}.mmx-band .mmx-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1100px){.mmx-g.fit{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}}
+/* 动画：仅 transform / opacity，进入视口播放一次；切换模式时新面板错落进场 */
+@keyframes mmxIn{from{opacity:0;transform:translate3d(0,10px,0) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mmxFade{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+@keyframes mmxBar{from{transform:scaleY(.05);opacity:.3}to{transform:none;opacity:1}}
+@keyframes mmxSlide{from{opacity:0;transform:translate3d(-14px,0,0)}to{opacity:1;transform:none}}
+.mmx-pane.play{animation:mmxFade .28s ease both}
+.mmx-pane.play .mt,.mmx-pane.play .mf{animation:mmxIn .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),70) * 7ms)}
+.mmx-pane.play .mmx-bar i{animation:mmxBar .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),90) * 4ms)}
+.mmx-pane.play .mmx-kr,.mmx-pane.play .mmx-steps li,.mmx-pane.play .mmx-ref,.mmx-pane.play .mmx-cr{animation:mmxSlide .36s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),20) * 30ms)}
+.mmx-pane.play .mmx-band{animation:mmxFade .35s ease both}
+html:not(.js) .mmx-pane.play *{animation:none}
+@media (prefers-reduced-motion:reduce){.mmx-pane.play,.mmx-pane.play *{animation:none!important}.mmx-ind,.mmx .mt{transition:none!important}}
+html[data-theme=paper] .mmx .mt small{color:var(--ink)}
+@media (max-width:719px){main>section.sec{margin-left:calc(-1*clamp(14px,3vw,46px));margin-right:calc(-1*clamp(14px,3vw,46px));padding-left:clamp(14px,3vw,46px);padding-right:clamp(14px,3vw,46px)}}
