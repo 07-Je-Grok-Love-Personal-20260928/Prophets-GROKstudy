@@ -121,7 +121,9 @@ def book_map(bids, mid):
             if w not in kws: kws.append(w)
     krows = []
     for j, w in enumerate(kws):
-        cs = [t.count(w) for t in texts]; tot = sum(cs)
+        if isinstance(w, tuple): w, rx = w; cs = [len(re.findall(rx, t)) for t in texts]
+        else: cs = [t.count(w) for t in texts]
+        tot = sum(cs)
         if not tot: continue
         mx = max(cs); col = PAL[j % len(PAL)]
         cells = "".join(f'<i style="opacity:{(.12 + .88 * c / mx) if c else .06:.2f}" title="{E(allu[n]["shown"])}：{c}"></i>' for n, c in enumerate(cs))

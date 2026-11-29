@@ -1,8 +1,8 @@
 {
-"refs": 3490,
+"refs": 3495,
 "unique_refs": 1401,
 "pages": {
-"index": 24,
+"index": 25,
 "bible": 106,
 "history": 159,
 "atlas": 193,
@@ -18,7 +18,7 @@
 "creeds": 33,
 "compare": 16,
 "memory": 125,
-"sources": 0
+"sources": 4
 },
 "needed": 1785,
 "embedded": 1785,
