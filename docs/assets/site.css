@@ -666,7 +666,8 @@ html[data-theme=paper] .mmx .mt small{color:var(--ink)}
 .mind-mob .mm-bs{display:grid;gap:8px}
 .mind-mob .mm-b{padding:10px 12px;border-radius:11px;border:1px solid var(--line);border-left:4px solid var(--c,var(--blue));background:var(--glass)}
 .mind-mob .mm-b b{display:block;font-size:.96rem;color:var(--hd);margin-bottom:4px}
-.mind-mob .mm-b ul{margin:0;padding-left:1.15em;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:var(--ink)}
+.mind-mob .mm-b ul{margin:0;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.88rem;color:var(--ink)}
+.mind-mob .mm-b li{padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .mind-mob .mm-b li{margin:0}
 .era-mob{display:none;gap:8px}
 .era-mob .em-r{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--glass)}
@@ -716,3 +717,6 @@ html[data-theme=paper] .mmx .mt small{color:var(--ink)}
   table.ms-tbl td:nth-child(3)::before{content:"✝️ 新约应验：";font-weight:700;color:var(--teal)}
   table.ms-tbl td:nth-child(4)::before{content:"📜 信条：";font-weight:700;color:var(--purple)}
 }
+
+/* v6 paper theme high-contrast override (>= 5.0:1 on #f6f0e3) */
+html[data-theme=paper]{--gold:#6b4100;--orange:#7f3600;--teal:#065c56;--green:#0f5c34;--red:#961f15;--blue:#124485;--purple:#4d2a96;--pink:#86194d;--mut:#524634}

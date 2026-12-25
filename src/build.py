@@ -46,7 +46,7 @@ if not only:
         ht = open(hp, encoding="utf-8").read()
         pt = TITLES.get(slug, slug)
         sidx.append({"t": pt, "p": pt, "u": slug + ".html", "k": "页面", "s": DESC.get(slug, "")[:80]})
-        for m in _re.finditer(r'<h([234])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>', ht, flags=_re.S):
+        for m in _re.finditer(r'<h([234])\s[^>]*id="([^"]+)"[^>]*>(.*?)</h[234]>', ht, flags=_re.S):
             txt = _strip(m.group(3))
             if txt: sidx.append({"t": txt, "p": pt, "u": f"{slug}.html#{m.group(2)}", "k": "小节"})
         for m in _re.finditer(r'<article class="ch-item" id="([^"]+)"[^>]*>.*?<span class="ch-n">(.*?)</span><strong class="ch-t">(.*?)</strong><span class="ch-hk">(.*?)</span></header><p class="ch-p">(.*?)</p>', ht, flags=_re.S):

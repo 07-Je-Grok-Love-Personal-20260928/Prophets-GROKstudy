@@ -179,11 +179,11 @@ if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(functi
     fetch('assets/data/search.json').then(function(r){return r.json()}).then(function(d){idx=d;loading=false;cb(idx)}).catch(function(){loading=false;res.innerHTML='<p class="sm">索引加载失败。</p>'});
   }
   function render(q){
-    q=(q||'').trim().toLowerCase();
+    var norm=function(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}; q=norm((q||'').trim());
     if(!q){res.innerHTML='<p class="sm">输入关键词搜索全站 17 页、250 章逐章导读与 16 个希伯来/亚兰文关键词（如：受苦仆人、新约、hesed、以西结新殿、巴比伦）。</p>';return}
     var ts=q.split(/\s+/).filter(Boolean),hits=[];
     for(var i=0;i<idx.length;i++){
-      var it=idx[i],hay=(it.t+' '+it.p+' '+(it.s||'')+' '+it.k).toLowerCase(),ok=true;
+      var it=idx[i],hay=norm(it.t+' '+it.p+' '+(it.s||'')+' '+it.k),ok=true;
       for(var j=0;j<ts.length;j++){if(hay.indexOf(ts[j])<0){ok=false;break}}
       if(ok){hits.push(it);if(hits.length>=36)break}
     }

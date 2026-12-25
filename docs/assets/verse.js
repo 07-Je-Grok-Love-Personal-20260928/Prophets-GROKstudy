@@ -16,7 +16,7 @@ var CAP=40;
 function body(r,d){
   if(!d)return{h:'<p class="vpx">⚠️ 经文数据暂时无法载入（可能离线）。请稍后再点，或点下方链接在线阅读。</p>',t:''};
   if(!r.v1){var h='',tx='';for(var c=r.c1;c<=r.c2&&c<r.c1+4;c++){var hs=(d.h||{})[c]||[],carry=hs.some(function(x){return x[0]===0});
-    h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+(x[0]===0?'承上':x[0])+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（沿用上文段落，见下方开篇经文）</p>')+'</div>';
+    h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+(x[0]===0?'承上':x[0])+'</i><span>'+esc(x[0]===0?x[1].replace(/^（承上）/,''):x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（沿用上文段落，见下方开篇经文）</p>')+'</div>';
     var cv=(d.v||{})[c];if((!hs.length||carry)&&cv){var ks=Object.keys(cv).map(Number).sort(function(a,b){return a-b}).slice(0,4);
       if(ks.length){h+='<div class="vph"><b>本章开篇经文</b></div>';ks.forEach(function(v){if(cv[v]){h+='<span class="vpv"><sup>'+c+':'+v+'</sup>'+fmt(cv[v])+'</span>';tx+=plain(cv[v])}})}}}
     if(r.c2>=r.c1+4)h+='<p class="vpx">… 其余各章请点下方链接。</p>';
