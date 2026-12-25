@@ -12,11 +12,12 @@ PAL = ["#f2c14e", "#5aa9ff", "#3ccf8e", "#a98bff", "#ff6b5b", "#2ed3c6", "#ff9f4
 def _reg(code, c1, v1, c2, v2):
     vref.REFS.add((code, c1, v1, c2, v2)); vref.STATS['refs'] += 1
     return vref._key(code, c1, v1, c2, v2)
-def tile(num, emo, lab, col, i, r=None, href=None, tip=""):
+def tile(num, emo, lab, col, i, r=None, href=None, tip="", jump=None):
     st = f'style="--c:{col};--i:{i}"'
     inner = f'<b><i aria-hidden="true">{emo}</i>{E(num)}</b><small>{E(lab)}</small>'
     t = E(tip or f"{num} {lab}")
-    if r: return f'<button type="button" class="vr mt" data-r="{r}" {st} title="{t}" aria-label="{t}">{inner}</button>'
+    jp = f' data-jump="{E(jump)}"' if jump else ""
+    if r: return f'<button type="button" class="vr mt" data-r="{r}"{jp} {st} title="{t}" aria-label="{t}">{inner}</button>'
     if href: return f'<a class="mt" href="{href}" {st} title="{t}">{inner}</a>'
     return f'<span class="mt" {st} title="{t}">{inner}</span>'
 def legend(items):
@@ -83,7 +84,7 @@ def book_map(bids, mid):
         for u in allu:
             if u["bid"] == bid: u["bc"] = PAL[k % len(PAL)] if by_book else u["pc"]
     def tl(u, col=None, lab=None, tip=None):
-        return tile(u["shown"], u["e"], lab or u["lab"], col or u["bc"], u["i"] if not multi else allu.index(u) + 1, r=u["key"], tip=tip)
+        return tile(u["shown"], u["e"], lab or u["lab"], col or u["bc"], u["i"] if not multi else allu.index(u) + 1, r=u["key"], tip=tip, jump=f'#ch-{u["bid"]}-{u["c1"]}')
     if by_book: leg = legend([(BOOKS[b]["name"], PAL[k % len(PAL)]) for k, b in enumerate(bids)])
     else:
         seen = []; [seen.append((u["pn"], u["pc"])) for u in allu if (u["pn"], u["pc"]) not in seen]
@@ -94,7 +95,7 @@ def book_map(bids, mid):
     for u in allu:
         hs, cont = uheads(u)
         ht = (" · ".join(hs) if hs else "—"); ht = ("（承上）" + ht) if cont else ht
-        rows.append(f'<button type="button" class="vr mf" data-r="{u["key"]}" style="--c:{u["bc"]};--i:{min(allu.index(u),60)}">'
+        rows.append(f'<button type="button" class="vr mf" data-r="{u["key"]}" data-jump="#ch-{u["bid"]}-{u["c1"]}" style="--c:{u["bc"]};--i:{min(allu.index(u),60)}">'
                     f'<i aria-hidden="true">{u["e"]}</i><b>{E(u["shown"])}</b><span><em>{E(u["lab"])}</em><small>{E(ht)}</small></span></button>')
     full = f'{leg}<div class="mmx-full">' + "".join(rows) + "</div>"
     # 结构：本卷大纲分段
@@ -126,11 +127,22 @@ def book_map(bids, mid):
         tot = sum(cs)
         if not tot: continue
         mx = max(cs); col = PAL[j % len(PAL)]
-        cells = "".join(f'<i style="opacity:{(.12 + .88 * c / mx) if c else .06:.2f}" title="{E(allu[n]["shown"])}：{c}"></i>' for n, c in enumerate(cs))
+        cells = "".join(f'<i style="opacity:{(.12 + .88 * c / mx) if c else .06:.2f}" title="{E(allu[n]["shown"])} · {E(w)}：{c}次" data-ht="{E(allu[n]["shown"])} · {E(w)}：{c} 次"></i>' for n, c in enumerate(cs))
         top = sorted(range(len(cs)), key=lambda n: -cs[n])[:3]
         pk = chips([(f'{vref.SHORT[allu[n]["code"]]}{allu[n]["num"]}·{cs[n]}', allu[n]["key"]) for n in top if cs[n]])
         krows.append(f'<div class="mmx-kr" style="--c:{col};--i:{j}"><b>{E(w)}<small>{tot}</small></b><span class="mmx-cells" style="--n:{len(cs)}">{cells}</span><span class="mmx-pk">{pk}</span></div>')
-    heat = '<div class="mmx-heat">' + "".join(krows) + "</div>"
+    n_all = len(allu)
+    step = 10 if n_all >= 36 else (5 if n_all >= 16 else (2 if n_all >= 8 else 1))
+    ticks = []
+    for idx, u in enumerate(allu):
+        show = ""
+        if multi:
+            if idx == 0 or u["bid"] != allu[idx - 1]["bid"]: show = u["pre"] or u["shown"]
+        else:
+            if idx == 0 or idx == n_all - 1 or (idx + 1) % step == 0: show = str(idx + 1)
+        ticks.append(f'<i title="{E(u["shown"])}">{E(show)}</i>')
+    tick_row = f'<div class="mmx-ticks"><b>章标</b><span class="mmx-cells" style="--n:{n_all}">{"".join(ticks)}</span><span class="mmx-pk"><small>最高三章</small></span></div>'
+    heat = '<div class="mmx-heat">' + tick_row + "".join(krows) + '<div class="mmx-htip" aria-live="polite">点按或悬停任意色块查看该章出现次数</div></div>'
     nm = " + ".join(f'{BOOKS[b]["name"]}' for b in bids) if len(bids) <= 2 else "·".join(BOOKS[b]["name"][:2] for b in bids)
     title = f'图标记忆地图 · {nm} {len(allu)} 图块' if multi else f'图标记忆地图 · {BOOKS[bids[0]]["name"]} {len(allu)} 章'
     modes = [("fit", "一屏图块", "每章一个图块，尽量一屏看完；点图块看和合本修订版段落标题"), ("full", "完整标题", "和合本修订版各章段落标题"),

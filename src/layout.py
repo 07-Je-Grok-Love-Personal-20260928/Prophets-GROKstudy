@@ -64,7 +64,7 @@ def sitenav(slug):
         a = "".join(f'<a href="{x}.html"{" class=on aria-current=page" if x == slug else ""}>{lab[x]}</a>' for x in ss)
         o.append(f'<details class="sg"{" open" if slug in ss else ""}><summary>{g} <small>{len(ss)}</small></summary><div>{a}</div></details>')
     return "".join(o)
-ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工具 <span class="v2b">v3</span></summary><div class="lg">'
+ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工具 <span class="v2b">v6</span></summary><div class="lg">'
         '<span><b class="k">金色荧光＝重点</b>：必记的核心句</span><span><span class="h">红色波浪线＝难点</span>：易误解处</span>'
         '<span><span class="xr">紫色双线＝基督</span>：指向基督</span><span><span class="cv">青色虚线＝圣约</span>：约的线索</span>'
         '<span><span class="ap">绿色实线＝应用</span>：今天怎么活</span><span><span class="mm">粉色底纹＝记忆钩</span>：口诀/画面</span>'
@@ -83,7 +83,7 @@ def sections(body):
         m = re.match(r'<h2 id="([^"]+)"', p)
         if m: cur = BK.get(m.group(1))
         out.append(f'<section class="sec"{f" data-bk={chr(34)}{cur}{chr(34)}" if cur else ""}>{p}</section>')
-    return head + ANNO + "".join(out)
+    return head + "".join(out)
 def page(slug, title, body, desc=""):
     nav = "".join(f'<a href="{s}.html"{" class=on" if s == slug else ""}>{t}</a>' for s, t in PAGES)
     i = [s for s, _ in PAGES].index(slug)
@@ -97,9 +97,13 @@ def page(slug, title, body, desc=""):
 <script>(function(h){{h.classList.add('js');try{{var t=localStorage.getItem('prophets.theme');if(t)h.setAttribute('data-theme',t);if(localStorage.getItem('prophets.toc')==='off')h.classList.add('toc-off');if(localStorage.getItem('prophets.plain')==='1')h.classList.add('plain');var w=+localStorage.getItem('prophets.tocw'),m=+localStorage.getItem('prophets.tocwm');if(w)h.style.setProperty('--tocw',w+'px');if(m)h.style.setProperty('--tocm',m+'px');if(localStorage.getItem('prophets.tocnw')==='1')h.classList.add('toc-nw')}}catch(e){{}}}})(document.documentElement)</script>
 <link rel="stylesheet" href="assets/site.css?v={VER}">{SPEC}</head><body>
 <div class="prog" aria-hidden="true"></div>
-<header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav><button class="ib" id="thBtn" aria-label="切换深色/羊皮纸主题">🌓</button></header>
+<header class="top"><button class="ib" id="tocBtn" aria-label="显示/隐藏目录">☰ <small>目录</small></button><a class="brand" href="index.html">📜 <span>{TITLE}</span></a><nav class="nav" aria-label="页面">{nav}</nav><button class="ib" id="sbtn" title="全站搜索（快捷键 /）" aria-label="全站搜索">🔍</button><button class="ib" id="thBtn" aria-label="切换深色/羊皮纸主题">🌓</button></header>
 <div class="wrap"><aside class="toc" id="toc" aria-label="目录"><div class="toc-hd"><div class="toc-tabs" role="tablist"><button role="tab" data-tt="page" aria-selected="true">📑 本页目录</button><button role="tab" data-tt="site" aria-selected="false">🗂️ 全站 17 页</button></div></div><div class="toc-bd"><div class="toc-pane on" data-tt="page"><h5>{H.escape(title)}</h5><input id="tocQ" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"><div class="toc-tools"><span class="lvb" role="group" aria-label="展开到第几级"><button class="ib" data-lv="1">一级</button><button class="ib" data-lv="2">二级</button><button class="ib" data-lv="3">三级</button></span><button class="ib" id="tocAll" title="全部展开 / 全部收起">⇅ 全部</button><button class="ib" id="tocWrap" aria-pressed="false" title="长标题：换行 / 单行（可拖宽目录）">↔ 单行</button></div><nav class="tree" aria-label="本页三级目录"><ol>{tc}</ol></nav></div><div class="toc-pane" data-tt="site"><nav class="site" aria-label="全站页面">{sitenav(slug)}</nav></div></div><div class="toc-rs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击恢复）" tabindex="0"><i></i></div></aside><div class="scrim"></div>
 <main id="main">{sections(body)}{pager}{NOTES}</main></div>
 <footer>📜 {TITLE} · 版本 {VER} · GROKstudy · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy" target="_blank" rel="noopener">GitHub</a></footer>
 <div class="fab"><button class="ib" id="toTop" aria-label="回到顶部">⬆</button></div>
+<div id="smod" class="smod" hidden role="dialog" aria-modal="true" aria-label="全站搜索">
+  <div class="smod-b"><div class="smod-h"><span>🔍</span><input id="sinp" type="search" placeholder="搜索书卷、章节、希伯来关键词、弥赛亚预言、信条…" autocomplete="off"><button id="scls" class="ib" aria-label="关闭搜索">✕</button></div>
+  <div id="sres" class="smod-r"><p class="sm">输入关键词即时搜索全站 17 页、250 章逐章导读与原文词汇表（离线可用）。</p></div></div>
+</div>
 <script src="assets/site.js?v={VER}" defer></script><script src="assets/verse.js?v={VER}" defer></script></body></html>'''

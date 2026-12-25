@@ -78,7 +78,19 @@ def build_json(site, out_stats):
             d = chapter(b, c)
             if not d: continue
             o['m'][str(c)] = max(d)
-            if (b, c) in heads: o['h'][str(c)] = [[v, h, ';'.join(p)] for v, (t, hs, p, _) in sorted(d.items()) for h in hs]
+            if (b, c) in heads:
+                hl = [[v, h, ';'.join(p)] for v, (t, hs, p, _) in sorted(d.items()) for h in hs]
+                if not hl:
+                    prev_h = ''
+                    for pc in range(c - 1, 0, -1):
+                        pd = chapter(b, pc)
+                        for pv, (_, phs, _, _) in sorted(pd.items()):
+                            for ph in phs: prev_h = ph
+                        if prev_h: break
+                    if prev_h: hl = [[0, '（承上）' + prev_h, '']]
+                    for pv in sorted(d)[:4]:
+                        if d[pv][0]: o['v'].setdefault(str(c), {})[str(pv)] = d[pv][0]
+                o['h'][str(c)] = hl
         if not o['n']: del o['n']
         if o['v'] or o['h']: out[b] = o
     D = os.path.join(site, 'assets', 'data', 'rcuv'); os.makedirs(D, exist_ok=True)

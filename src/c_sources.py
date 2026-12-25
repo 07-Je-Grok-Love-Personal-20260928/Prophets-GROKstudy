@@ -14,12 +14,12 @@ def body():
         ["尼西亚信经", '<a href="https://ccifellowship.org/books/book-of-praise/creeds/nicene-creed" target="_blank" rel="noopener">ccifellowship.org/…/nicene-creed</a>', "全文 + 简介逐字"],
         ["亚他那修信经", '<a href="https://ccifellowship.org/books/book-of-praise/creeds/athanasian-creed" target="_blank" rel="noopener">ccifellowship.org/…/athanasian-creed</a>', "全文 + 简介逐字"],
         ["《圣经故事》第二册（CCI）", '<a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>', "各卷“延伸阅读”章节链接"],
-        ["CCI 讲道文本", '<a href="https://ccifellowship.org/sermons" target="_blank" rel="noopener">ccifellowship.org/sermons</a>', "相关讲道链接（阿摩司书、约拿书）"]]))
+        ["CCI 讲道文本", '<a href="https://ccifellowship.org/sermons/text/93" target="_blank" rel="noopener">ccifellowship.org/sermons/text/93</a>', "相关讲道链接（阿摩司书、约拿书）"]]))
     o.append(KEY('<p>引文处理规则：① 只省略原网页的<b>脚注上标编号</b>；② 片段引用时，在省略处加“……”；③ 不改字、不改标点，连原文中的特殊空格也保留；④ 威斯敏斯特标准只作转述，不作引号引用。</p>', "⭐ 逐字规则"))
     o.append(H2("src-verify", "🧪", "怎样核对", "var(--green)"))
     o.append(flow([("① 抓取", "CCI 网页 → JSON（比利时 37 · 海德堡 129 · 多特 · 三信经）", "var(--gold)"), ("② 构建断言", "每个引文片段 assert 必须是原文子串，否则构建失败", "var(--red)"), ("③ 发布后核验", "tools/verify_quotes.py 解析成品 HTML，逐条再比对", "var(--green)"), ("④ 信经全文", "背诵版逐行拼接 == 原文（逐字相等）", "var(--blue)")]))
     n = len({u["key"] for u in lib.USED})
-    o.append(f'<p>本次构建共登记引文 <b class="k">{len(lib.USED)}</b> 处（不同条目 {n} 个）——见仓库 <code>build/data/quotes_used.json</code> 与 <code>build/data/verify_report.json</code>。</p>')
+    o.append(f'<p>本次构建共登记引文 <b class="k">{len(lib.USED)}</b> 处（不同条目 {n} 个）——见仓库 <code>src/data/quotes_used.json</code> 与 <code>build/data/verify_report.json</code>。</p>')
     o.append(H2("src-bible", "📖", "圣经与史地资料", "var(--blue)"))
     o.append(table(["类别", "来源", "说明"], [
         ["经文", "《和合本》（CUS，getbible 数据）", "经文引用由程序按章节取出，未改字"],

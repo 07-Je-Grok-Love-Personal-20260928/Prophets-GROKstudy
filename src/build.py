@@ -35,3 +35,25 @@ if not only:
     rd = os.path.join(OUT, "assets", "data", "rcuv")
     json.dump(sorted(f[:-5] for f in os.listdir(rd) if f.endswith(".json") and not f.startswith("_")), open(os.path.join(rd, "_list.json"), "w"))
     json.dump(dict(confessions=lib.USED, bible=sorted(set(lib.VUSED))), open(os.path.join(os.path.dirname(__file__), "data", "quotes_used.json"), "w"), ensure_ascii=False, indent=1)
+
+    # v6: build lightweight client-side search index (assets/data/search.json)
+    import re as _re, html as _H
+    sidx = []
+    _strip = lambda x: _H.unescape(_re.sub(r"<[^>]+>", "", x)).strip()
+    for slug, _ in layout.PAGES:
+        hp = os.path.join(OUT, slug + ".html")
+        if not os.path.exists(hp): continue
+        ht = open(hp, encoding="utf-8").read()
+        pt = TITLES.get(slug, slug)
+        sidx.append({"t": pt, "p": pt, "u": slug + ".html", "k": "页面", "s": DESC.get(slug, "")[:80]})
+        for m in _re.finditer(r'<h([234])\s[^>]*id="([^"]+)"[^>]*>(.*?)</h[234]>', ht, flags=_re.S):
+            txt = _strip(m.group(3))
+            if txt: sidx.append({"t": txt, "p": pt, "u": f"{slug}.html#{m.group(2)}", "k": "小节"})
+        for m in _re.finditer(r'<article class="ch-item" id="([^"]+)"[^>]*>.*?<span class="ch-n">(.*?)</span><strong class="ch-t">(.*?)</strong><span class="ch-hk">(.*?)</span></header><p class="ch-p">(.*?)</p>', ht, flags=_re.S):
+            cid, cn, ct, hk, cp = m.group(1), _strip(m.group(2)), _strip(m.group(3)), _strip(m.group(4)), _strip(m.group(5))
+            sidx.append({"t": f"{pt.split('·')[0].strip()} {cn} · {ct}", "p": pt, "u": f"{slug}.html#{cid}", "k": "逐章", "s": f"{hk}｜{cp[:70]}"})
+    import v6_discuss
+    for heb, tr, mean, desc, refs in v6_discuss.GLOSSARY:
+        sidx.append({"t": f"{heb} ({tr}) {mean}", "p": "主题追踪 · 原文关键词", "u": "themes.html#glossary", "k": "原文", "s": f"{refs}｜{desc[:65]}"})
+    json.dump(sidx, open(os.path.join(OUT, "assets", "data", "search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("SEARCH INDEX:", len(sidx), "entries")

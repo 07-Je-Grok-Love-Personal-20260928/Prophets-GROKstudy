@@ -1,30 +1,52 @@
-# 先知书-20261129-v5-GROKstudy
+# 先知书-20261225-v6-GROKstudy
 
 > 主题：**先知书深读（以赛亚书 → 玛拉基书）· 欧陆改革宗正统视角**
-> 日期：2026-11-29（UTC+8）· 版本：**v5.0.0（20261129-v5）** · GROKstudy
+> 日期：2026-12-25（UTC+8）· 版本：**v6.0.0（20261225-v6）** · GROKstudy
 
-## 🌐 在线访问（当前版本 v5）
+## 🌐 在线访问（当前版本 v6）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Prophets-GROKstudy/ |
-| Surge | https://prophets-20261129-v5-grokstudy.surge.sh |
-| Netlify | https://prophets-20261129-v5-grokstudy.netlify.app |
+| Surge | https://prophets-20261225-v6-grokstudy.surge.sh |
+| Netlify | https://prophets-20261225-v6-grokstudy.netlify.app |
 | 仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy |
-| 源码标签 | [`v5.0.0-20261129`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v5.0.0-20261129) |
+| 源码标签 | [`v6.0.0-20261225`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v6.0.0-20261225) |
 
 ### 旧版本（保留，可随时访问 / 恢复）
 
 | 版本 | Surge | Netlify | 源码标签 |
 |---|---|---|---|
+| v5.0.0（2026-11-29） | https://prophets-20261129-v5-grokstudy.surge.sh | https://prophets-20261129-v5-grokstudy.netlify.app | [`v5.0.0-20261129`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v5.0.0-20261129) |
 | v4.0.0（2026-11-29） | https://prophets-20261129-v4-grokstudy.surge.sh | https://prophets-20261129-v4-grokstudy.netlify.app | [`v4.0.0-20261129`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v4.0.0-20261129) |
 | v3.0.0（2026-11-14） | https://prophets-20261114-v3-grokstudy.surge.sh | https://prophets-20261114-v3-grokstudy.netlify.app | [`v3.0.0-20261114`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v3.0.0-20261114) |
 | v2.0.0（2026-11-14） | https://prophets-20261114-v2-grokstudy.surge.sh | https://prophets-20261114-v2-grokstudy.netlify.app | [`v2.0.0-20261114`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v2.0.0-20261114) |
 | v1.0.0（2026-10-31） | https://prophets-20261031-v1-grokstudy.surge.sh | https://prophets-20261031-v1-grokstudy.netlify.app | [`v1.0.0-20261031`](https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy/releases/tag/v1.0.0-20261031) |
 
-恢复旧版：`git checkout v4.0.0-20261129`（或 v3 / v2 / v1 标签）。GitHub Pages 始终跟随 `main` 的 `/docs`。
+恢复旧版：`git checkout v5.0.0-20261129`（或 v4 / v3 / v2 / v1 标签）。GitHub Pages 始终跟随 `main` 的 `/docs`。
 
-## 🆕 v5 更新说明（2026-11-29）
+## 🆕 v6 更新说明（2026-12-25）
+
+全面落实内容深度、可视化、页面显示与可访问性三类优化（全部 20 项高/中/低优先级条目完成）：
+
+1. **内容广度与深度**
+   - **全部 250 章逐章导读**：7 个书卷页新增可折叠“逐章导读”，覆盖 17 卷全部 250 章（每章含 RCUV 段落标题、2–3 句欧陆改革宗要点、可点钥节、新约关联、记忆钩与 `#ch-...` 锚点）。
+   - **68 道讨论题与参考解析**：17 卷每卷配 4 道深度讨论题，内置可折叠欧陆改革宗参考答案。
+   - **16 词希伯来/亚兰文关键词表 & 25 条弥赛亚预言总表**：新增于 `themes.html`（同步目录，`memory.html` 互链），含原文尼库德音标、音译、神学意义与可点经文；弥赛亚表涵盖旧约预言→新约应验→三项联合信条与信经对照。
+   - **充实六卷小先知书 & 102 段深化多角度解读**：扩充那鸿、哈巴谷、西番雅、俄巴底亚、约珥、哈该的叙事、圣约神学与释经难点；17 卷每卷 6 张多角度卡扩写为实质段落，均包含犹太传统解读与现代批判学评述及改革宗回应。
+   - **修正来源页**：更正经文数据说明为《中文和合本修订版 2010》（RCUV 2010）与 `src/data/quotes_used.json`，替换失效的 404 链接。
+2. **可视化与记忆地图**
+   - **手机端响应式思维导图与年代轴**：`bible.html`（及 `compare.html`）在 `<=719px` 切换为清晰的垂直 HTML 分支卡片与年代列表，字号 14px，零裁切。
+   - **修复 7 章空弹窗**：赛 27、53、62、64，耶 41，结 18，鸿 3 全部补齐“承上”段落标题＋开篇和合本修订版经文。
+   - **记忆地图实用性升级**：每个章格弹窗内置“📖 跳到本章讲解 →”直跳按钮（自动展开逐章导读并定位）；关键词谱新增章号刻度标与点按/悬停提示。
+   - **长页导航与新增离线 SVG**：`minor1/2/3` 顶部新增紧凑书卷直达条；压缩结构流程图留白；新增“以西结新殿（结40–48）平面与活水示意图”与“撒迦利亚八大夜间异象（亚1–6）对称结构示意图”。
+3. **页面显示体验与无障碍**
+   - **手机 100% 全宽 & 堆叠信条卡**：`<=719px` 侧边距收窄至 `<=10px`；信条脚注索引表与弥赛亚表在手机端自动堆叠为卡片，零截断。
+   - **补全全部可点击经文**：全站 215 处表格经文格（含原 165 处未包裹的信条索引表与组表）及首页 17 张书卷卡钥节全部可点开 RCUV 弹窗（全站共 4,905 处可点经文，0 缺失）。
+   - **顶部图例条移至页底 & 版本统一 v6**：移除正文上方解释性条带，全部版本标统一为 `v6`。
+   - **全站离线搜索 & 无障碍**：顶部新增 🔍 全站离线搜索（1,043 条索引，支持 `/` 快捷键与音标归一化如 `hesed`）；新增键盘“跳到正文”跳过链接；羊皮纸主题全部配色对比度提升至 `>= 6.98:1`（远超 WCAG AA 4.5:1）；保持 0 `backdrop-filter`。
+
+### v5 更新说明（2026-11-29）
 
 参照本系列《三项联合信条》学习站的[海德堡 52 主日图标记忆地图](https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/hct.html)，每页顶部新增 **🧠 图标记忆地图**，五种模式一键切换：
 

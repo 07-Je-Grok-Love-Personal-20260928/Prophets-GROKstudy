@@ -12,8 +12,8 @@ def card17():
         slug, _, er, (a, b), aud, th, kv, c = by[n]
         yr = f"约{a}" if a == b else (f"约{a}–{b}（不确定）" if er == "不确定" else f"约{a}–{b}")
         tag = "大先知书" if i < 5 else "小先知书"
-        o.append(f'<a class="card bk reveal" href="{slug}.html#{ANCH[n]}" style="--c:{c};text-decoration:none;color:inherit;position:relative"><span class="no">{i+1}</span><div class="ic">{ICON[n]}</div><h4>{n}</h4>'
-                 f'<p><span class="d">主前 {yr}</span> · <span class="pl">{er}时期</span></p><p>🎯 对象：{aud}</p><p>{th}</p><p style="opacity:.8;font-size:.9em">🔑 {kv} · {tag}</p></a>')
+        o.append(f'<div class="card bk reveal" style="--c:{c};position:relative"><a class="bk-go" href="{slug}.html#{ANCH[n]}"><span class="no">{i+1}</span><div class="ic">{ICON[n]}</div><h4>{n}</h4>'
+                 f'<p><span class="d">主前 {yr}</span> · <span class="pl">{er}时期</span></p><p>🎯 对象：{aud}</p><p>{th}</p></a><p class="bk-kv">🔑 {kv} · {tag}</p></div>')
     return '<div class="grid" style="--min:250px">' + "".join(o) + "</div>"
 def chapters_chart():
     B = [("赛", 66, "a"), ("耶", 52, "b"), ("哀", 5, "b"), ("结", 48, "b"), ("但", 12, "b"), ("何", 14, "a"), ("珥", 3, "a"), ("摩", 9, "a"), ("俄", 1, "a"),
@@ -44,8 +44,8 @@ def body():
     o.append(H2("start", "🧭", "怎样使用本站", "var(--gold)"))
     o.append(flow([("① 整本圣经", "先知书在正典与救赎历史中的位置", "var(--gold)"), ("② 史地文化", "亚述、巴比伦、波斯；列王与先知", "var(--green)"), ("③ 逐卷深读", "17卷：为什么写、写了什么、如何应用", "var(--red)")]))
     o.append(flow([("④ 信条对照", "三项联合信条 × 先知书十大主题", "var(--teal)"), ("⑤ 三大信经", "背诵版、深度对比、为什么需要三个", "var(--purple)"), ("⑥ 速记自测", "口诀、翻卡、测验、读经计划", "var(--blue)")]))
-    o.append(H2("v4new", "🆕", "v5 · v4 新增（2026-11-29）", "var(--pink)"))
-    o.append(grid([card("🧠 v5 图标记忆地图", '<p>每页顶部一张<b class="k">图标记忆地图</b>，五种模式一键切换：<b class="k">一屏图块</b>（每章一个图块，以赛亚书 66 章手机上一屏看完）、完整标题（和合本修订版段落标题）、结构、圣约脉络（审判—呼召—盼望—基督节律）、关键词谱（修订版正文统计）。章图块可点，弹出该章段落标题。<a href="#mmx">看本页的 →</a></p>', "", "var(--pink)"),card("📖 点经文看经文", '<p>全站约 3,000 处经文出处（如 赛53:5、耶31:31-34、摩1–2）都可<b class="k">点按弹出《和合本修订版》</b>：桌面为锚定浮层，手机为底部抽屉；再点一次、点外面或按 Esc 收起；可一键复制；经文按卷打包在本站，<b class="k">离线也能用</b>。</p>', "", "var(--gold)"),
+    o.append(H2("v4new", "🆕", "v6 全面升级（2026-12-25）", "var(--pink)"))
+    o.append(grid([card("📖 v6 250 章逐章导读 · 讨论题 · 原文词汇", '<p>全部 17 卷先知书新增可折叠<b class="k">逐章导读（250 章全覆盖）</b>，从记忆地图章格可一键直跳；每卷配 4 道改革宗<b class="k">深度讨论题与参考解析</b>；主题页新增<a href="themes.html#messianic">弥赛亚预言总表（25 条）</a>与<a href="themes.html#glossary">希伯来/亚兰文关键词表（16 词）</a>；全站支持顶部 🔍 <b class="k">离线秒搜</b>。</p>', "", "var(--teal)"), card("🧠 图标记忆地图（五种模式）", '<p>每页顶部一张<b class="k">图标记忆地图</b>，五种模式一键切换：<b class="k">一屏图块</b>（每章一个图块，以赛亚书 66 章手机上一屏看完）、完整标题（和合本修订版段落标题）、结构、圣约脉络（审判—呼召—盼望—基督节律）、关键词谱（修订版正文统计）。章图块可点，弹出该章段落标题。<a href="#mmx">看本页的 →</a></p>', "", "var(--pink)"),card("📖 点经文看经文", '<p>全站约 3,000 处经文出处（如 赛53:5、耶31:31-34、摩1–2）都可<b class="k">点按弹出《和合本修订版》</b>：桌面为锚定浮层，手机为底部抽屉；再点一次、点外面或按 Esc 收起；可一键复制；经文按卷打包在本站，<b class="k">离线也能用</b>。</p>', "", "var(--gold)"),
                    card("🧵 主题追踪页", '<p>新页：古近东先知对照、<b class="k">十一种文体</b>读法、<b class="k">约的诉讼</b>结构图、<b class="k">耶和华的日子</b>与<b class="k">余民</b>两条主题线、新约引用先知书热图、从先知书传讲基督的七条路径。<a href="themes.html">打开 →</a></p>', "", "var(--purple)"),
                    card("🪪 每卷三个新模块", '<p><b class="k">先知档案</b>（名字、家乡、年代条、帝国、同期君王、基督称号）、<b class="k">文体比例条与读法</b>、<b class="k">怎样从本卷传讲基督</b>（应许/预表/主题/圣约四路径、三点讲章、避免误读、新约怎样引用本卷）。</p>', "", "var(--teal)"),
                    card("🗺️ 13 幅地图 · 来源归位", '<p>新增 <b class="k">推罗贸易网</b>（结27）与 <b class="k">帝国交替 612–605</b>（尼尼微 → 米吉多 → 迦基米施）。所有转录、核对与版权说明统一收在每页最底部的 <b class="k">🔖 来源与说明</b>。<a href="atlas.html">地图集 →</a></p>', "", "var(--blue)")], 250))
