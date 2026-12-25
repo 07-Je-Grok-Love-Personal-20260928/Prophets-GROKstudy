@@ -141,3 +141,66 @@ var rz=0;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=reques
 if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);ind(e.target);play(e.target.querySelector('.mmx-pane:not([hidden])'))}})},{rootMargin:'0px 0px -10% 0px'});
   maps.forEach(function(m){io.observe(m)})}
 })();
+
+/* v6 site-wide search, hash details auto-open & 关键词谱 tooltip */
+(function(){
+  function openTarget(id){
+    if(!id) return;
+    var el=document.getElementById(id);
+    if(!el) return;
+    var pr=el.parentElement;
+    while(pr){if(pr.tagName==='DETAILS')pr.open=true;pr=pr.parentElement}
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('ch-hi');void el.offsetWidth;el.classList.add('ch-hi');
+  }
+  if(location.hash&&location.hash.length>1){setTimeout(function(){openTarget(decodeURIComponent(location.hash.slice(1)))},120)}
+  window.addEventListener('hashchange',function(){if(location.hash.length>1)openTarget(decodeURIComponent(location.hash.slice(1)))});
+
+  document.addEventListener('pointerover',function(e){
+    var cell=e.target.closest('.mmx-cells i[data-ht]');if(!cell)return;
+    var h=cell.closest('.mmx-heat'),tip=h&&h.querySelector('.mmx-htip');
+    if(tip) tip.textContent=cell.dataset.ht;
+  });
+  document.addEventListener('click',function(e){
+    var cell=e.target.closest('.mmx-cells i[data-ht]');if(!cell)return;
+    var h=cell.closest('.mmx-heat'),tip=h&&h.querySelector('.mmx-htip');
+    if(tip) tip.textContent=cell.dataset.ht;
+  });
+
+  var btn=document.getElementById('sbtn'),mod=document.getElementById('smod'),
+      inp=document.getElementById('sinp'),res=document.getElementById('sres'),cls=document.getElementById('scls');
+  if(!btn||!mod||!inp||!res) return;
+  var idx=null,loading=false;
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+  function loadIdx(cb){
+    if(idx){cb(idx);return}
+    if(loading) return;
+    loading=true;res.innerHTML='<p class="sm">正在加载全站索引…</p>';
+    fetch('assets/data/search.json').then(function(r){return r.json()}).then(function(d){idx=d;loading=false;cb(idx)}).catch(function(){loading=false;res.innerHTML='<p class="sm">索引加载失败。</p>'});
+  }
+  function render(q){
+    q=(q||'').trim().toLowerCase();
+    if(!q){res.innerHTML='<p class="sm">输入关键词搜索全站 17 页、250 章逐章导读与 16 个希伯来/亚兰文关键词（如：受苦仆人、新约、hesed、以西结新殿、巴比伦）。</p>';return}
+    var ts=q.split(/\s+/).filter(Boolean),hits=[];
+    for(var i=0;i<idx.length;i++){
+      var it=idx[i],hay=(it.t+' '+it.p+' '+(it.s||'')+' '+it.k).toLowerCase(),ok=true;
+      for(var j=0;j<ts.length;j++){if(hay.indexOf(ts[j])<0){ok=false;break}}
+      if(ok){hits.push(it);if(hits.length>=36)break}
+    }
+    if(!hits.length){res.innerHTML='<p class="sm">未找到与“'+esc(q)+'”相关的条目，试试更简短的关键词。</p>';return}
+    res.innerHTML=hits.map(function(it){
+      return '<a class="sr-i" href="'+esc(it.u)+'"><span class="sr-k">'+esc(it.k)+'</span><b>'+esc(it.t)+'</b><small>'+esc(it.p)+(it.s?' · '+esc(it.s):'')+'</small></a>';
+    }).join('');
+  }
+  function open(){mod.hidden=false;inp.focus();inp.select();loadIdx(function(){render(inp.value)})}
+  function close(){mod.hidden=true}
+  btn.addEventListener('click',open);
+  if(cls) cls.addEventListener('click',close);
+  mod.addEventListener('click',function(e){if(e.target===mod)close();if(e.target.closest('.sr-i'))close()});
+  inp.addEventListener('input',function(){if(idx)render(inp.value);else loadIdx(function(){render(inp.value)})});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&!mod.hidden)return;
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();open()}
+    else if(e.key==='Escape'&&!mod.hidden)close();
+  });
+})();

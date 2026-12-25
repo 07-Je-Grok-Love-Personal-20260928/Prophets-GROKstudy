@@ -1,4 +1,4 @@
-/* 先知书深读 v4.0.0 · 经文弹出：点按任一经文出处（.vr[data-r]）弹出和合本修订版（RCUV 2010），再点 / 点外面 / Esc / ✕ 收起。
+/* 先知书深读 v6.0.0 · 经文弹出：点按任一经文出处（.vr[data-r]）弹出和合本修订版（RCUV 2010），再点 / 点外面 / Esc / ✕ 收起。
    数据：assets/data/rcuv/<BOOK>.json，按卷懒加载（悬停 / 按下时预取）；桌面为锚定浮层，窄屏为底部抽屉（可下滑关闭）。 */
 (function(){'use strict';
 var BN={GEN:'创世记',EXO:'出埃及记',LEV:'利未记',NUM:'民数记',DEU:'申命记',JOS:'约书亚记',JDG:'士师记',RUT:'路得记','1SA':'撒母耳记上','2SA':'撒母耳记下','1KI':'列王纪上','2KI':'列王纪下','1CH':'历代志上','2CH':'历代志下',EZR:'以斯拉记',NEH:'尼希米记',EST:'以斯帖记',JOB:'约伯记',PSA:'诗篇',PRO:'箴言',ECC:'传道书',SNG:'雅歌',ISA:'以赛亚书',JER:'耶利米书',LAM:'耶利米哀歌',EZK:'以西结书',DAN:'但以理书',HOS:'何西阿书',JOL:'约珥书',AMO:'阿摩司书',OBA:'俄巴底亚书',JON:'约拿书',MIC:'弥迦书',NAM:'那鸿书',HAB:'哈巴谷书',ZEP:'西番雅书',HAG:'哈该书',ZEC:'撒迦利亚书',MAL:'玛拉基书',MAT:'马太福音',MRK:'马可福音',LUK:'路加福音',JHN:'约翰福音',ACT:'使徒行传',ROM:'罗马书','1CO':'哥林多前书','2CO':'哥林多后书',GAL:'加拉太书',EPH:'以弗所书',PHP:'腓立比书',COL:'歌罗西书','1TH':'帖撒罗尼迦前书','2TH':'帖撒罗尼迦后书','1TI':'提摩太前书','2TI':'提摩太后书',TIT:'提多书',PHM:'腓利门书',HEB:'希伯来书',JAS:'雅各书','1PE':'彼得前书','2PE':'彼得后书','1JN':'约翰一书','2JN':'约翰二书','3JN':'约翰三书',JUD:'犹大书',REV:'启示录'};
@@ -15,9 +15,12 @@ function plain(t){return t.replace(/[{}]/g,'').replace(/\n/g,'')}
 var CAP=40;
 function body(r,d){
   if(!d)return{h:'<p class="vpx">⚠️ 经文数据暂时无法载入（可能离线）。请稍后再点，或点下方链接在线阅读。</p>',t:''};
-  if(!r.v1){var h='';for(var c=r.c1;c<=r.c2&&c<r.c1+4;c++){var hs=(d.h||{})[c]||[];h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+x[0]+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（本章无段落标题）</p>')+'</div>'}
+  if(!r.v1){var h='',tx='';for(var c=r.c1;c<=r.c2&&c<r.c1+4;c++){var hs=(d.h||{})[c]||[],carry=hs.some(function(x){return x[0]===0});
+    h+='<div class="vph"><b>第 '+c+unit(r)+' · 段落标题</b>'+(hs.length?'<ol>'+hs.map(function(x){return'<li><i>'+(x[0]===0?'承上':x[0])+'</i><span>'+esc(x[1])+'</span>'+(x[2]?'<em>平行：'+esc(x[2])+'</em>':'')+'</li>'}).join('')+'</ol>':'<p class="vpx">（沿用上文段落，见下方开篇经文）</p>')+'</div>';
+    var cv=(d.v||{})[c];if((!hs.length||carry)&&cv){var ks=Object.keys(cv).map(Number).sort(function(a,b){return a-b}).slice(0,4);
+      if(ks.length){h+='<div class="vph"><b>本章开篇经文</b></div>';ks.forEach(function(v){if(cv[v]){h+='<span class="vpv"><sup>'+c+':'+v+'</sup>'+fmt(cv[v])+'</span>';tx+=plain(cv[v])}})}}}
     if(r.c2>=r.c1+4)h+='<p class="vpx">… 其余各章请点下方链接。</p>';
-    return{h:h+'<p class="vpx">整章经文较长：上面是和合本修订版的段落标题，点「读全章」阅读全文。</p>',t:''}}
+    return{h:h+'<p class="vpx">点下方「跳到本章讲解」查看逐章导读，或点「读全章」阅读全文。</p>',t:tx}}
   var o='',tx='',n=0,tot=0,notes=[];
   for(var c=r.c1;c<=r.c2;c++){var ch=(d.v||{})[c]||{},nn=(d.n||{})[c]||{},a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:((d.m||{})[c]||176);
     for(var v=a;v<=b;v++){var t=ch[v];if(t===undefined){if(d.m&&d.m[c]&&v>d.m[c])continue;tot++;continue}tot++;if(n>=CAP)continue;n++;
@@ -30,9 +33,12 @@ function body(r,d){
   if(notes.length)o+='<details class="vpn"><summary>📝 修订版小注（'+notes.length+'）</summary><ol>'+notes.join('')+'</ol></details>';
   return{h:o,t:tx}}
 function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vpop';pop.className='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.hidden=true;
-  pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><span class="vpi" aria-hidden="true">📖</span><b class="vpt"></b><span class="vpb">和合本修订版</span><button type="button" class="vpk" aria-label="复制经文" title="复制经文">📋</button><button type="button" class="vpc" aria-label="关闭经文" title="关闭（Esc）">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><span class="vpf">RCUV 2010 · 离线打包</span><a class="vpl" target="_blank" rel="noopener">读全章 ↗</a></footer>';
+  pop.innerHTML='<div class="vpa" aria-hidden="true"></div><header><span class="vpi" aria-hidden="true">📖</span><b class="vpt"></b><span class="vpb">和合本修订版</span><button type="button" class="vpk" aria-label="复制经文" title="复制经文">📋</button><button type="button" class="vpc" aria-label="关闭经文" title="关闭（Esc）">✕</button></header><div class="vpbd" tabindex="-1"></div><footer><span class="vpf">RCUV 2010</span><a class="vpj" hidden>📖 跳到本章讲解 →</a><a class="vpl" target="_blank" rel="noopener">读全章 ↗</a></footer>';
   document.body.appendChild(pop);
   pop.querySelector('.vpc').addEventListener('click',function(){close(true)});
+  pop.querySelector('.vpj').addEventListener('click',function(e){e.preventDefault();var id=(this.getAttribute('href')||'').slice(1);close();
+    var tg=id&&document.getElementById(id);if(tg){var pr=tg.parentElement;while(pr){if(pr.tagName==='DETAILS')pr.open=true;pr=pr.parentElement}
+    tg.scrollIntoView({behavior:'smooth',block:'center'});tg.classList.remove('ch-hi');void tg.offsetWidth;tg.classList.add('ch-hi');history.replaceState(null,'','#'+id)}});
   pop.querySelector('.vpk').addEventListener('click',function(){var b=this,t=pop._txt?pop._txt+'（'+pop.querySelector('.vpt').textContent+'，和合本修订版）':'';if(!t)return;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='📋'},1200)},function(){b.textContent='✗';setTimeout(function(){b.textContent='📋'},1200)})});
   /* 底部抽屉：下滑关闭 */
@@ -53,7 +59,7 @@ function place(adj){if(!cur||!pop||pop.hidden)return;var rs=cur.getClientRects()
 function open(el){var r=parse(el.dataset.r||'');if(!r)return;var p=ensure();addEventListener('scroll',onScr,{passive:true});
   if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}
   cur=el;el.classList.add('on');el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','vpop');
-  var tt=title(r);p.setAttribute('aria-label',tt+'（和合本修订版）');p.querySelector('.vpt').textContent=tt;p.querySelector('.vpl').href=url(r);p._txt='';
+  var tt=title(r);p.setAttribute('aria-label',tt+'（和合本修订版）');p.querySelector('.vpt').textContent=tt;p.querySelector('.vpl').href=url(r);var jp=el.dataset.jump||'',jb=p.querySelector('.vpj');if(jb){jb.hidden=!jp;if(jp)jb.href=jp}p._txt='';
   var bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.classList.remove('in');p.hidden=false;lastY=scrollY;
   place();requestAnimationFrame(function(){p.classList.add('in')});
   load(r.b).then(function(d){if(cur!==el)return;var o=body(r,d);bd.innerHTML=o.h;p._txt=o.t;p.querySelector('.vpk').hidden=!o.t;bd.scrollTop=0;place(true)})}

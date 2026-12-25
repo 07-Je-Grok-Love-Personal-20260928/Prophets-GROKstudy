@@ -64,7 +64,7 @@ def sitenav(slug):
         a = "".join(f'<a href="{x}.html"{" class=on aria-current=page" if x == slug else ""}>{lab[x]}</a>' for x in ss)
         o.append(f'<details class="sg"{" open" if slug in ss else ""}><summary>{g} <small>{len(ss)}</small></summary><div>{a}</div></details>')
     return "".join(o)
-ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工具 <span class="v2b">v3</span></summary><div class="lg">'
+ANNO = ('<details class="anno"><summary>🖍️ 笔记标记图例 · 背诵工具 <span class="v2b">v6</span></summary><div class="lg">'
         '<span><b class="k">金色荧光＝重点</b>：必记的核心句</span><span><span class="h">红色波浪线＝难点</span>：易误解处</span>'
         '<span><span class="xr">紫色双线＝基督</span>：指向基督</span><span><span class="cv">青色虚线＝圣约</span>：约的线索</span>'
         '<span><span class="ap">绿色实线＝应用</span>：今天怎么活</span><span><span class="mm">粉色底纹＝记忆钩</span>：口诀/画面</span>'
@@ -83,7 +83,7 @@ def sections(body):
         m = re.match(r'<h2 id="([^"]+)"', p)
         if m: cur = BK.get(m.group(1))
         out.append(f'<section class="sec"{f" data-bk={chr(34)}{cur}{chr(34)}" if cur else ""}>{p}</section>')
-    return head + ANNO + "".join(out)
+    return head + "".join(out)
 def page(slug, title, body, desc=""):
     nav = "".join(f'<a href="{s}.html"{" class=on" if s == slug else ""}>{t}</a>' for s, t in PAGES)
     i = [s for s, _ in PAGES].index(slug)
@@ -102,4 +102,8 @@ def page(slug, title, body, desc=""):
 <main id="main">{sections(body)}{pager}{NOTES}</main></div>
 <footer>📜 {TITLE} · 版本 {VER} · GROKstudy · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Prophets-GROKstudy" target="_blank" rel="noopener">GitHub</a></footer>
 <div class="fab"><button class="ib" id="toTop" aria-label="回到顶部">⬆</button></div>
+<div id="smod" class="smod" hidden role="dialog" aria-modal="true" aria-label="全站搜索">
+  <div class="smod-b"><div class="smod-h"><span>🔍</span><input id="sinp" type="search" placeholder="搜索书卷、章节、希伯来关键词、弥赛亚预言、信条…" autocomplete="off"><button id="scls" class="ib" aria-label="关闭搜索">✕</button></div>
+  <div id="sres" class="smod-r"><p class="sm">输入关键词即时搜索全站 17 页、250 章逐章导读与原文词汇表（离线可用）。</p></div></div>
+</div>
 <script src="assets/site.js?v={VER}" defer></script><script src="assets/verse.js?v={VER}" defer></script></body></html>'''

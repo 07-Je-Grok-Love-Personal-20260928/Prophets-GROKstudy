@@ -14,7 +14,7 @@ NOTES_EXTRA = table(["来源", "用途", "说明"], [["Natural Earth（公有领
         ["CARTO · OpenStreetMap · Esri · OpenTopoMap · OSM France HOT · 高德", "在线瓦片底图（12 个）", "各自版权见地图右下角；加载失败自动换源"], ["BibleProject 简体中文", "视频导览", "YouTube（youtube-nocookie）与 Mux MP4 直链；非改革宗机构，仅作结构导览"]])
 def body():
     o = []
-    o.append('''<section class="hero reveal"><div class="kick">ATLAS · MAPS · SCENES · MEDIA · v3</div><h1>🗺️ 先知书地图集 · 情景图 · 视频</h1>
+    o.append('''<section class="hero reveal"><div class="kick">ATLAS · MAPS · SCENES · MEDIA · v6</div><h1>🗺️ 先知书地图集 · 情景图 · 视频</h1>
 <p class="lead">13 幅地图 × 3 种视图：<b class="k">🎨 讲解图</b>（动态路线、图标、情景）＋<b class="k">🏔️ 地形图</b>（真实地貌）——都存在本站，<b class="k">断网也能显示</b>；再配 <b class="k">🌐 实时地图</b>，可在 12 个全球底图源之间切换（地形、卫星、等高线、高德……），任何一个源加载失败会<b class="k">自动换下一个</b>；全部失败时自动回到讲解图。</p>
 <div class="chips"><span class="chip">🏞️ 应许之地</span><span class="chip">🦁 亚述</span><span class="chip">🏰 巴比伦</span><span class="chip">👑 波斯</span><span class="chip">🐐 但以理四国</span><span class="chip">🎞️ 动态图</span><span class="chip">🎬 视频全集</span></div></section>''')
     o.append(H2("atl-how", "🧭", "怎样用地图", "var(--blue)"))

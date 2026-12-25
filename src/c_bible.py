@@ -6,7 +6,6 @@ def body():
     o.append('''<section class="hero reveal"><div class="kick">PART 1 · WHOLE-BIBLE VIEW</div><h1>📖 从整本圣经看先知书</h1>
 <p class="lead">先跳出“预言谜题”的狭窄框架：十七卷先知书不是“未来事件预告集”，而是<b class="k">立约之神差遣使者</b>，在以色列背约、帝国兴衰的历史中，宣告审判与救恩——从<span class="pl">撒玛利亚</span>到<span class="pl">巴比伦</span>，再回到<span class="pl">耶路撒冷</span>，一路指向那位大先知、大祭司、永远的君王：<b class="xr">耶稣基督</b>。</p>
 <div class="chips"><span class="chip">🔗 圣约神学</span><span class="chip">📈 圣经神学（救赎历史）</span><span class="chip">✝️ 基督中心</span><span class="chip">📜 三项联合信条</span></div></section>''')
-    o.append('<div class="legend"><b>🎨 标记图例：</b><span><b class="k">金底＝必记重点</b></span><span class="h">红波浪＝难点</span><span class="d">蓝＝年代</span><span class="pl">绿＝地名</span><span class="pn">橙＝人物</span><span class="vr">琥珀＝经文</span><span class="cv">青＝圣约</span><span class="xr">紫＝基督</span></div>')
     # 1
     o.append(H2("canon", "📚", "一、先知书在正典中的位置", "var(--gold)"))
     o.append('<p>《比利时信条》第四条列出旧约正典时，以这十七卷书作为旧约的结尾：</p>')

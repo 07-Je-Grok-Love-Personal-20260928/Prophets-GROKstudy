@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible, rcuv, vref
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261129-v5"
+VER = "20261225-v6"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -51,8 +51,9 @@ NOTE_TXT = {
  "confs": '<li><b>📚 信条对照</b>：本页所有信条引文均取自 ccifellowship.org，并经程序逐条比对。</li>',
 }
 def notes_html(extra=""):
+    import layout as _lay
     ks = ["base"] + [k for k in NOTES if k in NOTE_TXT]
-    return ('<details class="srcnote" id="src-notes"><summary>🔖 来源与说明 <small>（转录 · 核对 · 版权）</small></summary><div class="srcnote-b"><ul>'
+    return (_lay.ANNO + '<details class="srcnote" id="src-notes"><summary>🔖 来源与说明 <small>（转录 · 核对 · 版权）</small></summary><div class="srcnote-b"><ul>'
             + "".join(NOTE_TXT[k] for k in ks) + '</ul>' + extra + '<p class="sm"><a href="sources.html">完整来源、核对方法与版本记录 →</a></p></div></details>')
 def V(ref, note=""):
     t = rcuv.verses(ref); VUSED.append(ref)
@@ -122,7 +123,13 @@ def mind(center, branches, W=1200, Hh=720):
         o.append(f'<g class="mb"><rect x="{bx - w/2:.0f}" y="{by - 20:.0f}" width="{w}" height="40" rx="20" fill="{c}" fill-opacity=".22" stroke="{c}"/><text x="{bx:.0f}" y="{by + 6:.0f}" text-anchor="middle" font-weight="800" font-size="16">{H.escape(bt)}</text></g></g>')
     w = max(200, 22 * len(center) + 40)
     o.append(f'<g class="mc"><rect x="{cx - w/2:.0f}" y="{cy - 30:.0f}" width="{w}" height="60" rx="30" fill="#f2c14e"/><text x="{cx:.0f}" y="{cy + 7:.0f}" text-anchor="middle" font-size="21">{H.escape(center)}</text></g></svg>')
-    return f'<div class="mind reveal">{"".join(o)}</div>'
+    mob = ['<div class="mind-mob" aria-label="思维导图（手机列表版）">', f'<div class="mm-c">{H.escape(center)}</div><div class="mm-bs">']
+    for i, (bt, leaves) in enumerate(branches):
+        c = PALC[i % len(PALC)]
+        lis = "".join(f'<li>{H.escape(lf)}</li>' for lf in leaves)
+        mob.append(f'<div class="mm-b" style="--c:{c}"><b>{H.escape(bt)}</b><ul>{lis}</ul></div>')
+    mob.append('</div></div>')
+    return f'<div class="mind reveal"><div class="mind-svg">{"".join(o)}</div>{"".join(mob)}</div>'
 def era(rows, y0=-1500, y1=-400, W=1200, title=""):
     """时间跨度条形图（主前年代，负数）。rows: [(label, start, end, color, note)]"""
     rh = 34; top = 30; Hh = top + rh * len(rows) + 40
@@ -142,7 +149,17 @@ def era(rows, y0=-1500, y1=-400, W=1200, title=""):
             if tx - tw < 162: tx = x1 + 10; anc = "start"; fill = ' fill="#111" font-weight="700"'
         o.append(f'<text x="{tx:.0f}" y="{y+21}" font-size="13" text-anchor="{anc}"{fill}>{H.escape(note)}</text>')
     o.append("</svg>")
-    return f'<div class="era reveal"><div class="in">{"".join(o)}</div></div>'
+    mob = ['<div class="era-mob" aria-label="年代跨度（手机列表版）">']
+    span = max(1, y1 - y0)
+    for lab, a, b, c, note in rows:
+        lf = max(0, (a - y0) / span * 100)
+        wd = max(4, (b - a) / span * 100)
+        yr = f"主前{-a}–{-b}" if a != b else f"主前{-a}"
+        mob.append(f'<div class="em-r" style="--c:{c}"><div class="em-t"><b>{H.escape(lab)}</b><span>{yr}</span></div>'
+                   f'<div class="em-track"><i style="left:{lf:.1f}%;width:{wd:.1f}%"></i></div>'
+                   f'<small>{H.escape(note)}</small></div>')
+    mob.append('</div>')
+    return f'<div class="era reveal"><div class="in era-svg">{"".join(o)}</div>{"".join(mob)}</div>'
 def H4(id, ic, t): return f'<h4 id="{id}" class="hs4">{ic} {t}</h4>'
 def _demote(x): return re.sub(r'<(/?)h3(\b[^>]*)>', lambda m: f'<{m.group(1)}h4{m.group(2)}{" class=hs4" if not m.group(1) else ""}>', x)
 def book(d):
@@ -185,6 +202,11 @@ def book(d):
     o.append(flow(d["outline"]))
     o.append(story(d["story"], c))
     if d.get("extra"): o.append(_demote(d["extra"]))
+    import v6_chapters, v6_discuss, v6_angles
+    ch_html = v6_chapters.render(p, c)
+    if ch_html:
+        o.append(H4(p + "-ch", "📖", "逐章导读（全卷覆盖 · 记忆地图可直跳）"))
+        o.append(ch_html)
     # 4 神学
     if p in v4viz.P:
         o.append(H4(p + "-genre", "🎼", "文体与读法")); o.append(v4viz.genre_guide(p))
@@ -202,7 +224,7 @@ def book(d):
     o.append(H4(p + "-hard", "⚠️", "难点剖析"))
     o.append("".join(HARD(b, "⚠️ 难点：" + t) for t, b in d["hard"]))
     o.append(H4(p + "-angles", "🔭", "多角度解读"))
-    o.append(grid([card(t, f"<p>{b}</p>", ic, PALC[i % 8]) for i, (ic, t, b) in enumerate(d["angles"])], 250))
+    o.append(grid([card(t, f"<p>{b}</p>", ic, PALC[i % 8]) for i, (ic, t, b) in enumerate(v6_angles.ANGLES.get(p, d["angles"]))], 260))
     # 6 应用
     o.append(H3(p + "-p6", "🌱", "应用 · 自测"))
     o.append(H4(p + "-apply", "🌱", "如何应用"))
@@ -210,6 +232,10 @@ def book(d):
     if p in V2:
         o.append(H4(p + "-card", "🧠", "一页背诵卡"))
         o.append(mcard(d, c))
+    disc_html = v6_discuss.render_discuss(p, c)
+    if disc_html:
+        o.append(H4(p + "-disc", "💬", "深度讨论题与参考解析"))
+        o.append(disc_html)
     o.append(H4(p + "-quiz", "✅", "小测验"))
     o.append(quiz(d["quiz"], p + "-q"))
     return "".join(o)
@@ -277,6 +303,6 @@ def prooftexts(abbrs, title="信条脚注里的本卷经文（索引）"):
     for ab, ref, lab, url in _PI:
         if ab in abbrs: rows.setdefault((lab, url), []).append(ref)
     if not rows: return ""
-    tr = [[f'<a href="{u}" target="_blank" rel="noopener">{l}</a>', ("vr", "、".join(dict.fromkeys(r)))] for (l, u), r in rows.items()]
+    tr = [[f'<a href="{u}" target="_blank" rel="noopener">{l}</a>', ("vrc", "、".join(dict.fromkeys(r)))] for (l, u), r in rows.items()]
     addnote('confidx')
-    return (f'<h4 style="margin-top:18px">🔎 {title}</h4><p class="sm">下列信条条目的脚注引用了本卷经文，点击可读该条全文。</p>' + table(["信条条目", "引用经文"], tr))
+    return (f'<h4 style="margin-top:18px">🔎 {title}</h4><p class="sm">下列信条条目的脚注引用了本卷经文，点击可读该条全文。</p>' + table(["信条条目", "引用经文"], tr, "pt-tbl"))
