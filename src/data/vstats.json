@@ -1,12 +1,11 @@
 {
-"refs": 4905,
-"unique_refs": 1895,
+"refs": 4967,
+"unique_refs": 1917,
 "pages": {
-"index": 42,
-"bible": 131,
+"index": 149,
 "history": 159,
 "atlas": 193,
-"themes": 484,
+"themes": 551,
 "isaiah": 596,
 "jeremiah": 464,
 "ezekiel": 354,
@@ -18,15 +17,16 @@
 "creeds": 33,
 "compare": 16,
 "memory": 125,
+"guide": 19,
 "sources": 4
 },
-"needed": 2518,
-"embedded": 2517,
+"needed": 2547,
+"embedded": 2546,
 "missing": [],
 "omitted_in_rcuv": [
 "ACT.8.37"
 ],
 "chapters_with_headings": 336,
 "books": 57,
-"kb": 373
+"kb": 377
 }

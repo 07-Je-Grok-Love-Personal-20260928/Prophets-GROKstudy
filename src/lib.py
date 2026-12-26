@@ -2,7 +2,7 @@
 import json, re, os, html as H, math
 import bible, rcuv, vref
 CCI = os.environ.get("CCI_DIR", "/workspace/cci")
-VER = "20261225-v6"
+VER = "20261226-v7"
 _h = json.load(open(f"{CCI}/heidelberg.json")); _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json")); CREEDS = json.load(open(f"{CCI}/creeds.json"))
 HCQ = {q["q"]: dict(q, ld=ld["number"], url=ld.get("url")) for ld in _h["lordsdays"] for q in ld["questions"]}
 BCA = {a["number"]: a for a in _b["articles"]}
@@ -31,7 +31,7 @@ def cq(doc, n, h=None, part=None, note=""):
     key = f"{doc}{h or ''}.{n}"
     USED.append(dict(key=key, doc=doc, n=n, h=h, label=lab, url=url, parts=(part if isinstance(part, list) else [part]) if part else None, q=q))
     qq = f'<div class="cq-q">{H.escape(q)}</div>' if q else ""
-    return (f'<blockquote class="cq reveal" data-k="{key}"><div class="cq-h">📜 {H.escape(lab)} <span class="badge">CCI 逐字</span></div>{qq}'
+    return (f'<blockquote class="cq reveal" data-k="{key}"><div class="cq-h">📜 {H.escape(lab)}</div>{qq}'
             f'<div class="cq-t">{H.escape(body)}</div><cite>出处：<a href="{url}" target="_blank" rel="noopener">{url.replace("https://","")}</a>{note}</cite></blockquote>')
 VUSED = []
 NOTES = []
@@ -57,7 +57,7 @@ def notes_html(extra=""):
             + "".join(NOTE_TXT[k] for k in ks) + '</ul>' + extra + '<p class="sm"><a href="sources.html">完整来源、核对方法与版本记录 →</a></p></div></details>')
 def V(ref, note=""):
     t = rcuv.verses(ref); VUSED.append(ref)
-    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}（和合本修订版）{note}</cite></blockquote>'
+    return f'<blockquote class="vs reveal"><div>{H.escape(t)}</div><cite>📖 {ref}{note}</cite></blockquote>'
 def vt(ref): VUSED.append(ref); return rcuv.verses(ref)
 # ---------- components ----------
 def H2(id, ic, t, c="var(--blue)"): return f'<h2 id="{id}" style="--c:{c}">{ic} {t}</h2>'
@@ -178,7 +178,7 @@ def book(d):
     if p in v4viz.P:
         o.append(H4(p + "-prof", "🪪", "先知档案：人物 · 年代 · 处境")); o.append(v4viz.profile(p))
     if p in VID:
-        o.append(H4(p + "-vid", "🎬", "视频导览（BibleProject 中文）")); o.append(vids(p))
+        o.append(H4(p + "-vid", "🎬", "视频导览")); o.append(vids(p))
     # 2 处境
     o.append(H3(p + "-p2", "🏺", "处境：为什么写 · 何时 · 何地 · 何种文化"))
     o.append(H4(p + "-why", "❓", "写作处境与目的"))
@@ -193,7 +193,7 @@ def book(d):
     o.append(grid(d["bg"], 280))
     if p in V2:
         o.append(H4(p + "-deep", "📜", "历史深挖：年代 · 事件 · 意义"))
-        o.append(table(["年代（未注明者为主前）", "事件", "意义 / 经文"], [list(r) for r in V2[p]["deep"]], "deep"))
+        o.append(table(["年代", "事件", "意义与经文"], [list(r) for r in V2[p]["deep"]], "deep"))
         o.append(H4(p + "-ane", "🌍", "古近东文化透视"))
         o.append('<div class="ane">' + "".join(f'<div class="reveal" style="--c:{cc}"><h5>{t}</h5><p>{b}</p></div>' for t, b, cc in V2[p]["ane"]) + '</div>')
     # 3 信息
@@ -205,7 +205,7 @@ def book(d):
     import v6_chapters, v6_discuss, v6_angles
     ch_html = v6_chapters.render(p, c)
     if ch_html:
-        o.append(H4(p + "-ch", "📖", "逐章导读（全卷覆盖 · 记忆地图可直跳）"))
+        o.append(H4(p + "-ch", "📖", "逐章导读"))
         o.append(ch_html)
     # 4 神学
     if p in v4viz.P:
@@ -217,7 +217,7 @@ def book(d):
     o.append(d["christ"])
     if p in v4viz.PR:
         o.append(H4(p + "-preach", "🗣️", "怎样从本卷传讲基督")); o.append(v4viz.preach(p))
-    o.append(H4(p + "-conf", "📜", "信条对照（三项联合信条 · 逐字）"))
+    o.append(H4(p + "-conf", "📜", "信条对照"))
     o.append(_demote(d["conf"]))
     # 5 释读
     o.append(H3(p + "-p5", "⚠️", "释读：难点 · 多角度"))
@@ -228,7 +228,7 @@ def book(d):
     # 6 应用
     o.append(H3(p + "-p6", "🌱", "应用 · 自测"))
     o.append(H4(p + "-apply", "🌱", "如何应用"))
-    o.append(APP("<ol>" + "".join(f"<li>{(a.replace('<b>', '<b class=ap>', 1) if a.startswith('<b>') else a)}</li>" for a in d["apply"]) + "</ol>", "🌱 今日应用（先信神所作，再行神所命）"))
+    o.append(APP("<ol>" + "".join(f"<li>{(a.replace('<b>', '<b class=ap>', 1) if a.startswith('<b>') else a)}</li>" for a in d["apply"]) + "</ol>", "🌱 今日应用"))
     if p in V2:
         o.append(H4(p + "-card", "🧠", "一页背诵卡"))
         o.append(mcard(d, c))
@@ -296,7 +296,7 @@ def proofidx():
         for m in pat.finditer(refs.replace("：", ":")): res.append((m.group(1), m.group(1) + m.group(2), lab, url))
     return res
 _PI = None
-def prooftexts(abbrs, title="信条脚注里的本卷经文（索引）"):
+def prooftexts(abbrs, title="信条脚注索引"):
     global _PI
     if _PI is None: _PI = proofidx()
     rows = {}
