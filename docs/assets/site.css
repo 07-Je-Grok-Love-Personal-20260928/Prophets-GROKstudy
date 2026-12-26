@@ -793,7 +793,9 @@ html[data-theme=dawn] body::before,html[data-theme=jade] body::before{background
 .toc-list{display:flex;flex-direction:column;gap:2px}
 .toc-list>li.lv1{transition:transform .18s ease}
 .toc-list>li.lv1.act-top{order:-1;border-left:3px solid var(--gold);padding-left:4px;border-radius:8px;background:rgba(242,193,78,.06)}
-.toc .tree .no{color:var(--gold);font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
+.toc{background:var(--toc-bg)!important}
+html[data-theme=dawn] .toc input,html[data-theme=paper] .toc input,html[data-theme=jade] .toc input{background:rgba(255,255,255,.88);color:var(--ink)}
+.toc .tree .no{color:#0b1020!important;font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
 .toc-rs:hover i,.toc-rs:active i{background:var(--gold);transform:scaleX(1.6)}
 
 /* 2-dot bottom-right floating launcher (.fab2) */
@@ -817,7 +819,7 @@ html[data-theme=dawn] body::before,html[data-theme=jade] body::before{background
 .navpop .fb:hover{border-color:var(--gold);transform:translateY(-1px)}
 
 /* Refined typography & breathing room */
-main{max-width:1120px;margin:0 auto}
+main{width:100%;max-width:1120px;min-width:0;margin:0 auto}
 .hero{padding:26px 28px;margin-bottom:20px}
 .hero .lead{font-size:1.06rem;line-height:1.82;max-width:74ch}
 h2{margin:2.1em 0 .75em}
@@ -826,3 +828,4 @@ h4{margin:1.25em 0 .45em}
 .card,.co,.ess,.mcard,.dq-item,.gl-card,.v6fig{box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .cq .cq-h{display:flex;align-items:center;gap:8px}
 .vs cite{font-size:.86rem;opacity:.85}
+.vpop{background:var(--panel)!important}
