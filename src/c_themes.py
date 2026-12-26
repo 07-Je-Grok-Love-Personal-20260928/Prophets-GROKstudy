@@ -3,10 +3,10 @@ from lib import *
 import lib
 from v4data import *
 import v4viz as Z
-import v6_discuss
+import v6_discuss, v7_topics
 def body():
     o = []
-    o.append('''<section class="hero reveal"><div class="kick">THEMES · GENRES · CHRIST · v6</div><h1>🧵 主题追踪 · 文体 · 新约中的先知</h1>
+    o.append('''<section class="hero reveal"><div class="kick">THEMES · GENRES · CHRIST</div><h1>🧵 主题追踪 · 文体 · 新约中的先知</h1>
 <p class="lead">十七卷书怎样读成一本书？本页给四把钥匙：<b class="k">文体</b>（先知在用什么体裁说话）、<b class="k">约的诉讼</b>（神以大君王身份控告背约的子民）、<b class="k">两条主题线</b>（耶和华的日子、余民）以及<b class="k">新约怎样引用先知书</b>——最后收束于怎样从先知书传讲基督。</p>
 <div class="chips"><span class="chip">🎼 11 种文体</span><span class="chip">⚖️ 约的诉讼</span><span class="chip">🌋 耶和华的日子</span><span class="chip">🌱 余民</span><span class="chip">🗺️ 新约引用热图</span><span class="chip">✝️ 七条路径</span></div></section>''')
     # ---- 读法
@@ -61,11 +61,12 @@ def body():
                    ("保罗在罗9:27 引用哪段讲余民？", ["赛10:22-23", "耶31:31", "结37", "珥2:28"], 0, "得救的不过是剩下的余数。"),
                    ("“义人必因信得生”出自？", ["哈2:4", "弥6:8", "摩5:24", "番3:17"], 0, "罗1:17；加3:11；来10:38 都引用。")], id="q-themes"))
     # 6. 弥赛亚预言总表
-    o.append(H2("messianic", "👑", "六、弥赛亚预言总表（旧约 → 新约 → 信条）", "var(--gold)"))
+    o.append(H2("messianic", "👑", "弥赛亚预言总表", "var(--gold)"))
     o.append('<p>十七卷先知书从不同角度描绘那位将要来的救赎主（君王、仆人、祭司、牧人、人子）。下表汇集 25 条核心弥赛亚预言，所有旧约与新约经文皆可点击阅读和合本修订版：</p>')
     o.append(v6_discuss.render_messianic())
     # 7. 原文关键词表
-    o.append(H2("glossary", "🔤", "七、原文关键词表（希伯来文 / 亚兰文）", "var(--teal)"))
+    o.append(H2("glossary", "🔤", "原文关键词表", "var(--teal)"))
     o.append('<p>掌握这 16 个贯穿先知书的希伯来文核心神学词汇，能瞬间打通各卷书之间的圣约脉络（点击经文可弹出原文对照的修订版经文）：</p>')
     o.append(v6_discuss.render_glossary())
+    o.append(v7_topics.render_topics())
     return "".join(o)

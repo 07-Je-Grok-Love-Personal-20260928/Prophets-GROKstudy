@@ -59,8 +59,7 @@ def render(book_id, color="var(--gold)"):
         )
     return (
         f'<details class="chg" id="{book_id}-chguide" style="--c:{color}">'
-        f'<summary><span>📖 逐章导读（全卷共 {len(rows)} 章 · 点击展开 / 从记忆地图章格可直跳本章）</span>'
-        f'<small>含 RCUV 段落标题 · 改革宗要点 · 钥节 · 新约关联 · 记忆钩</small></summary>'
+        f'<summary><span>📖 逐章导读 · 全卷共 {len(rows)} 章</span><small>点击展开</small></summary>'
         f'<div class="ch-list">{"".join(items)}</div>'
         f'</details>'
     )
