@@ -7,17 +7,17 @@ MAPS = maps.build(os.path.join(OUT, "assets", "maps"), lib.VER)
 lib.MAPS = MAPS
 lib.MAP = lambda k: (lib.addnote("maps"), maps.html(k, MAPS, lib.VER))[1]
 DESC = {"index": "旧约先知书（以赛亚书—玛拉基书，十七卷）欧陆改革宗深读：时间线、故事线、地图、圣经神学与圣约神学、三项联合信条与三大信经"}
-TITLES = {"index": "首页", "bible": "从整本圣经看先知书", "history": "史地与古近东文化", "atlas": "地图集 · 情景图 · 视频", "themes": "主题追踪 · 文体 · 新约中的先知", "isaiah": "以赛亚书", "jeremiah": "耶利米书 · 耶利米哀歌", "ezekiel": "以西结书", "daniel": "但以理书",
+TITLES = {"index": "圣经", "guide": "使用导览", "history": "史地与古近东文化", "atlas": "地图集 · 情景图 · 视频", "themes": "主题追踪 · 文体 · 新约中的先知", "isaiah": "以赛亚书", "jeremiah": "耶利米书 · 耶利米哀歌", "ezekiel": "以西结书", "daniel": "但以理书",
           "minor1": "亚述时期小先知：何西阿—弥迦", "minor2": "巴比伦时期小先知：那鸿—西番雅", "minor3": "波斯时期小先知：哈该—玛拉基", "confessions": "三项联合信条对照", "creeds": "三大普世信经 · 阅读背诵版",
           "compare": "三大信经深度对比", "memory": "速记与自测", "sources": "来源与核对"}
 import mm, mmpages
-MMX = {"index": lambda: mm.corpus_map("mmx-index", "index"), "bible": lambda: mm.corpus_map("mmx-bible"), "history": mmpages.history, "atlas": mmpages.atlas,
+MMX = {"index": lambda: mm.corpus_map("mmx-index", "index"), "guide": lambda: mm.corpus_map("mmx-guide"), "history": mmpages.history, "atlas": mmpages.atlas,
        "themes": mmpages.themes, "creeds": mmpages.creeds, "compare": mmpages.compare, "confessions": mmpages.confessions,
        "memory": lambda: mmpages.memory() + mm.corpus_map("mmx-memory")}
 def inject_mmx(slug, bd):
     h = MMX[slug]() if slug in MMX else mm.for_page(slug)
     if not h: return bd
-    blk = lib.H2("mmx", "🧠", "图标记忆地图（五种模式）", "var(--pink)") + h
+    blk = lib.H2("mmx", "🧠", "图标记忆地图", "var(--pink)") + h
     k = bd.find("</section>")
     return bd[:k + 10] + blk + bd[k + 10:] if k >= 0 else blk + bd
 only = sys.argv[1:]
@@ -57,3 +57,11 @@ if not only:
         sidx.append({"t": f"{heb} ({tr}) {mean}", "p": "主题追踪 · 原文关键词", "u": "themes.html#glossary", "k": "原文", "s": f"{refs}｜{desc[:65]}"})
     json.dump(sidx, open(os.path.join(OUT, "assets", "data", "search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("SEARCH INDEX:", len(sidx), "entries")
+
+    # v7: keep bible.html as clean instant-redirect alias to index.html so no old bookmarks break
+    open(os.path.join(OUT, "bible.html"), "w", encoding="utf-8").write(
+        '<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="index.html">'
+        '<title>圣经 · 先知书 · 欧陆改革宗深读</title></head>'
+        '<body><p>正在前往 <a href="index.html">圣经</a>…</p><script>location.replace("index.html"+location.hash)</script></body></html>'
+    )

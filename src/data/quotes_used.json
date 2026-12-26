@@ -1,18 +1,6 @@
 {
  "confessions": [
   {
-   "key": "BC.7",
-   "doc": "BC",
-   "n": 7,
-   "h": null,
-   "label": "《比利时信条》第七条 论圣经的充分性",
-   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/7",
-   "parts": [
-    "我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。"
-   ],
-   "q": ""
-  },
-  {
    "key": "BC.4",
    "doc": "BC",
    "n": 4,
@@ -77,6 +65,102 @@
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/5",
    "parts": [
     "我们接受这些书卷，且只接受它们为圣经正典，用以规范、证实我们的信仰，作我们信仰的根基。"
+   ],
+   "q": ""
+  },
+  {
+   "key": "BC.3",
+   "doc": "BC",
+   "n": 3,
+   "h": null,
+   "label": "《比利时信条》第三条 论圣经",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/3",
+   "parts": [
+    "神吩咐他的仆人、先知与使徒将他所启示的道记录成文"
+   ],
+   "q": ""
+  },
+  {
+   "key": "BC.7",
+   "doc": "BC",
+   "n": 7,
+   "h": null,
+   "label": "《比利时信条》第七条 论圣经的充分性",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/7",
+   "parts": [
+    "我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。"
+   ],
+   "q": ""
+  },
+  {
+   "key": "HC.31",
+   "doc": "HC",
+   "n": 31,
+   "h": null,
+   "label": "《海德堡要理问答》第31问（主日12）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section2/part1/lord-day-12",
+   "parts": [
+    "因为他被父神所立，又被圣灵所膏，作我们的大先知和教师，向我们完全启示神在我们的救恩上预定的奥秘计划和旨意"
+   ],
+   "q": "31．问：为什么称他为“基督”，即受膏者呢？"
+  },
+  {
+   "key": "HC.86",
+   "doc": "HC",
+   "n": 86,
+   "h": null,
+   "label": "《海德堡要理问答》第86问（主日32）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/lord-day-32",
+   "parts": [
+    "因为基督用他的宝血救赎了我们，并且藉着圣灵更新我们，使我们能重新反映出他的形像，好叫我们用全部的生命，为基督所赐的一切恩惠向神表明我们的感恩"
+   ],
+   "q": "86．问：既然我们不是靠自己的任何功德，而是唯独因着基督的恩典从愁苦中得拯救的，那么，为什么我们还要行善呢？"
+  },
+  {
+   "key": "HC.111",
+   "doc": "HC",
+   "n": 111,
+   "h": null,
+   "label": "《海德堡要理问答》第111问（主日42）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part1/lord-day-42",
+   "parts": [
+    "我要尽自己所能增进邻舍的福祉；当按照我愿意人待我的方式去待别人；也当忠心做工，以使自己能帮助有需要的人。"
+   ],
+   "q": "111．问：神在这条诫命中对你的要求是什么？"
+  },
+  {
+   "key": "HC.52",
+   "doc": "HC",
+   "n": 52,
+   "h": null,
+   "label": "《海德堡要理问答》第52问（主日19）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section2/part1/lord-day-19",
+   "parts": [
+    "这使我能在诸般的忧愁和逼迫中，仰望并迫切地等候曾为我的缘故甘愿受神的审判，又除去我一切咒诅的那一位来作从天降临的审判官。"
+   ],
+   "q": "52．问：基督“将来必从那里降临，审判活人死人”，这对你有什么安慰呢？"
+  },
+  {
+   "key": "HC.123",
+   "doc": "HC",
+   "n": 123,
+   "h": null,
+   "label": "《海德堡要理问答》第123问（主日48）",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism/section3/part2/lord-day-48",
+   "parts": [
+    "即求神用他的话语和圣灵来管理我们，使我们越来越顺服他；保守、兴旺他的教会；败坏魔鬼的作为，摧毁凡高抬自己、抵挡神的一切权势"
+   ],
+   "q": "123．问：第二个祈求是什么？"
+  },
+  {
+   "key": "BC.37",
+   "doc": "BC",
+   "n": 37,
+   "h": null,
+   "label": "《比利时信条》第三十七条 论末日审判",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/37",
+   "parts": [
+    "最后，我们相信，正如圣经所说的，当主所定的那日子、那时辰来到时——那日子、那时辰无人知道，当被选的人数添满时，我们的主耶稣基督将在大荣耀和威严中，有形有体地从天降临"
    ],
    "q": ""
   },
@@ -1170,6 +1254,18 @@
    "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/9",
    "parts": [
     "因此，在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。"
+   ],
+   "q": ""
+  },
+  {
+   "key": "BC.7",
+   "doc": "BC",
+   "n": 7,
+   "h": null,
+   "label": "《比利时信条》第七条 论圣经的充分性",
+   "url": "https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession/7",
+   "parts": [
+    "我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。"
    ],
    "q": ""
   }

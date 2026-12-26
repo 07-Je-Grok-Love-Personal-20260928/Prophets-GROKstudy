@@ -204,3 +204,102 @@ if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(functi
     else if(e.key==='Escape'&&!mod.hidden)close();
   });
 })();
+
+/* v7 reference nav, 2-dot launcher (6 themes + quick nav), TOC close & active bubble-to-top */
+(function(){
+  var R=document.documentElement;
+  // 1. Grouped top-bar dropdowns
+  var ngs=Array.from(document.querySelectorAll('.top .ng'));
+  function closeAllNg(){ngs.forEach(function(g){g.classList.remove('open');var b=g.querySelector('.ngb');if(b)b.setAttribute('aria-expanded','false')})}
+  ngs.forEach(function(g){
+    var b=g.querySelector('.ngb');if(!b)return;
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var was=g.classList.contains('open');
+      closeAllNg();
+      if(!was){g.classList.add('open');b.setAttribute('aria-expanded','true')}
+    });
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.top .ng'))closeAllNg()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAllNg()});
+
+  // 2. TOC close button inside TOC header
+  var tc=document.getElementById('tocClose'),tb=document.getElementById('tocBtn');
+  if(tc&&tb){tc.addEventListener('click',function(){tb.click()})}
+
+  // 3. Active Level-1 TOC section bubbles to top while inactive siblings collapse (unless user expanded all or filtered)
+  var tocList=document.querySelector('#toc .toc-list');
+  var userManual=false;
+  var tocAll=document.getElementById('tocAll'),tocQ=document.getElementById('tocQ');
+  if(tocAll) tocAll.addEventListener('click',function(){userManual=true;setTimeout(function(){userManual=false},4000)});
+  if(tocQ) tocQ.addEventListener('input',function(){userManual=!!tocQ.value.trim()});
+  if(tocList){
+    var mo=new MutationObserver(function(){
+      if(userManual)return;
+      var on=tocList.querySelector('a.on');if(!on)return;
+      var l1=on.closest('li.lv1');if(!l1)return;
+      if(l1.classList.contains('act-top'))return;
+      Array.from(tocList.children).forEach(function(li){
+        if(li===l1){li.classList.add('act-top');li.classList.remove('closed');var tg=li.querySelector(':scope>.row>.tg');if(tg)tg.setAttribute('aria-expanded','true')}
+        else{li.classList.remove('act-top');if(li.classList.contains('has')){li.classList.add('closed');var tg2=li.querySelector(':scope>.row>.tg');if(tg2)tg2.setAttribute('aria-expanded','false')}}
+      });
+    });
+    mo.observe(tocList,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+
+  // 4. 2-dot bottom-right floating launcher: Theme Picker (6 themes) + Quick Nav
+  var thDot=document.getElementById('thmDot'),thPop=document.getElementById('thmPop');
+  var nvDot=document.getElementById('navDot'),nvPop=document.getElementById('navPop');
+  function syncThemeBtns(){
+    var cur=R.getAttribute('data-theme')||'night';
+    if(!thPop)return;
+    thPop.querySelectorAll('[data-th]').forEach(function(b){b.classList.toggle('on',b.dataset.th===cur)});
+  }
+  syncThemeBtns();
+  function closeFab(){
+    if(thPop){thPop.hidden=true;if(thDot)thDot.setAttribute('aria-expanded','false')}
+    if(nvPop){nvPop.hidden=true;if(nvDot)nvDot.setAttribute('aria-expanded','false')}
+  }
+  if(thDot&&thPop){
+    thDot.addEventListener('click',function(e){
+      e.stopPropagation();var o=thPop.hidden;closeFab();
+      if(o){thPop.hidden=false;thDot.setAttribute('aria-expanded','true');syncThemeBtns()}
+    });
+    thPop.addEventListener('click',function(e){
+      var b=e.target.closest('[data-th]');if(!b)return;
+      var t=b.dataset.th;R.setAttribute('data-theme',t);
+      try{localStorage.setItem('prophets.theme',t)}catch(err){}
+      syncThemeBtns();closeFab();
+    });
+  }
+  if(nvDot&&nvPop){
+    nvDot.addEventListener('click',function(e){
+      e.stopPropagation();var o=nvPop.hidden;closeFab();
+      if(o){nvPop.hidden=false;nvDot.setAttribute('aria-expanded','true')}
+    });
+    nvPop.addEventListener('click',function(e){
+      var b=e.target.closest('[data-fa]');if(!b)return;
+      var a=b.dataset.fa;closeFab();
+      if(a==='top')window.scrollTo({top:0,behavior:'smooth'});
+      else if(a==='bot')window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+      else if(a==='back'){if(history.length>1)history.back();else location.href='index.html'}
+      else if(a==='fwd')history.forward();
+    });
+  }
+  document.addEventListener('click',function(e){if(!e.target.closest('.fab2'))closeFab()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFab()});
+
+  // 5. Scroll progress ring on nav dot
+  var ring=document.querySelector('.fring circle');
+  if(ring){
+    var C=2*Math.PI*18;ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+    var raf=0;
+    function updRing(){
+      raf=0;var mx=Math.max(1,R.scrollHeight-innerHeight);
+      var pct=Math.min(1,Math.max(0,scrollY/mx));
+      ring.style.strokeDashoffset=(C*(1-pct)).toFixed(1);
+    }
+    window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(updRing)},{passive:true});
+    updRing();
+  }
+})();
